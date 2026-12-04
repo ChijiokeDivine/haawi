@@ -19,6 +19,7 @@
     "db:studio": "prisma studio",
     "demo": "tsx scripts/demo.ts",
     "indexer": "tsx scripts/indexer.ts",
+    "faucet:status": "tsx scripts/faucet-status.ts",
     "deploy:aevum": "pnpm --filter @haawi/contracts deploy:aevum && tsx scripts/sync-deployment.ts aevum"
   },
   "dependencies": {

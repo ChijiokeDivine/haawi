@@ -13,6 +13,35 @@ async function main() {
   console.log(`Deploying to ${network.name} from ${deployer.address}`);
   console.log(`tUSD8: ${token}`);
 
+  if (network.name !== "localhost") {
+    const balance = await ethers.provider.getBalance(deployer.address);
+    console.log(`tQDAY balance: ${ethers.formatEther(balance)}`);
+
+    if (balance < ethers.parseEther("0.01")) {
+      console.error(
+        `\nDeployer ${deployer.address} needs testnet tQDAY for gas.` +
+          `\nClaim at https://faucet.qday.info (tQDAY tab, any recipient)` +
+          `\nor run /faucet ${deployer.address} in the QDay Discord.`
+      );
+      process.exitCode = 1;
+      return;
+    }
+
+    const erc20 = new ethers.Contract(
+      token,
+      [
+        "function balanceOf(address) view returns (uint256)",
+        "function decimals() view returns (uint8)",
+      ],
+      ethers.provider
+    );
+    const [tokenBalance, decimals] = await Promise.all([
+      erc20.balanceOf(deployer.address),
+      erc20.decimals(),
+    ]);
+    console.log(`tUSD8 balance: ${ethers.formatUnits(tokenBalance, decimals)}`);
+  }
+
   const Registry = await ethers.getContractFactory("NonprofitRegistry");
   const registry = await Registry.deploy(overrides);
   await registry.waitForDeployment();

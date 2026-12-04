@@ -4,8 +4,9 @@ A 3–5 minute recording for the QDay Aevum Builder Challenge submission.
 
 ## Before recording
 
-- A funded Aevum test wallet (1 tQDAY + 5 tUSD8 from the QDay Discord
-  `/faucet` command). For a one-wallet demo, use the same key for
+- A funded Aevum test wallet: tQDAY for gas (faucet tQDAY tab or Discord
+  `/faucet <address>`) and 1 tUSD8 (faucet tUSD8 tab, then transfer it to the
+  deployer wallet). For a one-wallet demo, use the same key for
   `QDAY_DEPLOYER_PRIVATE_KEY`, `RELAYER_PRIVATE_KEY`, and all `DEMO_*_KEY`
   values; set `DEMO_PAYOUT_ADDRESS` to a different receive-only address so the
   grant visibly leaves the advisor.
@@ -47,7 +48,7 @@ Narrate each step as it prints:
 2. **Nonprofit** — the script builds `register(...)` through the API, the
    nonprofit wallet sends it, and the indexer mirrors it.
 3. **Fund** — the advisor creates a `GivingFund` through the factory.
-4. **Deposit** — approve + deposit 3 tUSD8. Show the fund balance in
+4. **Deposit** — approve + deposit 1 tUSD8. Show the fund balance in
    `GET /api/funds/{address}` if you have it open.
 5. **Grant** — the API creates an intent and returns EIP-712 typed data. The
    advisor signs; the relayer submits `grantBySig`; the grant confirms.

@@ -152,20 +152,28 @@ pnpm dev
 DEMO_NETWORK=localhost pnpm demo
 ```
 
-The demo registers a nonprofit, creates a fund, deposits 3 tUSD8, creates a
+The demo registers a nonprofit, creates a fund, deposits 1 tUSD8, creates a
 grant intent, signs it with the advisor wallet, relays it (or submits it
 directly if no relayer is configured), waits for confirmation, and verifies the
-CSV audit export.
+CSV audit export. The grant itself is 0.5 tUSD8, so a single faucet claim is
+enough for a live run.
 
 For Aevum, leave `DEMO_NETWORK=aevum` (the default in `.env.example`) and run
 `pnpm demo` after `pnpm deploy:aevum`.
 
 ## Deploy to QDay Aevum
 
-1. Fund a fresh test wallet with **1 tQDAY + 5 tUSD8**. The easiest route for
-   Builder Challenge participants is the QDay Discord: verify, then run
-   `/faucet <address>`. The web faucet also works if your address holds a little
-   ETH/USDT/USDC on Ethereum mainnet.
+1. Fund a fresh test wallet:
+   - **tQDAY (gas):** claim at <https://faucet.qday.info> (tQDAY tab, any
+     recipient address) or with the QDay Discord `/faucet <address>` command.
+   - **tUSD8 (the grant token):** claim at <https://faucet.qday.info> (tUSD8
+     tab). This faucet uses a Trellis Wallet email and sends 1 tUSD8 per 24h to
+     your linked main wallet; transfer that tUSD8 to the deployer wallet (or use
+     the Trellis wallet as the advisor).
+   - The demo needs only **1 tUSD8**: it deposits 1 and grants 0.5.
+   - Check the faucets and your wallet any time with `pnpm faucet:status`. If the
+     tQDAY faucet shows `EMPTY`, wait for the QDay team to top it up or ask in
+     their Discord for testnet tQDAY.
 2. Put the wallet key in `.env` as `QDAY_DEPLOYER_PRIVATE_KEY`. The same key can
    play the nonprofit, advisor, and relayer roles for a one-wallet demo.
 3. Deploy:
@@ -308,6 +316,10 @@ prisma/
 scripts/
   demo.ts                  end-to-end API + chain demo
   indexer.ts               long-lived indexer worker
+  faucet-status.ts         check testnet faucet and wallet balances
+docs/
+  DEMO.md                  recording script
+  SUBMISSION.md            hackathon checklist
 src/
   app/api/                 Next.js route handlers
   lib/                     chain, ABIs, indexer, serializers, validation
@@ -322,6 +334,8 @@ src/
 | `pnpm lint` | ESLint |
 | `pnpm demo` | End-to-end grant flow |
 | `pnpm indexer` | Poll and index chain events |
+| `pnpm faucet:status` | Check faucet and wallet balances |
+| `pnpm deploy:aevum` | Deploy and sync `.env` |
 | `pnpm --filter @haawi/contracts test` | Contract tests |
 | `pnpm --filter @haawi/contracts build` | Compile contracts |
 | `pnpm --filter @haawi/contracts deploy:local` | Deploy to Hardhat node |

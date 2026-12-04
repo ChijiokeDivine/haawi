@@ -6,6 +6,7 @@ import {
   createWalletClient,
   defineChain,
   encodeFunctionData,
+  formatEther,
   formatUnits,
   http,
   parseAbi,
@@ -243,7 +244,26 @@ async function main() {
   console.log("1. Health check");
   const health = await api<{ ok: boolean }>("GET", "/api/health");
   if (!health.ok) throw new Error("API health check failed");
-  console.log("  ok\n");
+  console.log("  ok");
+
+  if (networkName !== "localhost") {
+    const roles = ["nonprofit", "advisor", "relayer"] as const;
+    const addresses = [...new Set(roles.map((role) => accounts[role].address))];
+    const balances = await Promise.all(
+      addresses.map((address) => publicClient.getBalance({ address }))
+    );
+    for (const [index, address] of addresses.entries()) {
+      console.log(`  ${address}: ${formatEther(balances[index])} tQDAY`);
+    }
+    if (balances.some((balance) => balance === 0n)) {
+      throw new Error(
+        "One or more demo wallets have no tQDAY for gas. Claim at " +
+          "https://faucet.qday.info (tQDAY tab, any recipient) or use the QDay " +
+          "Discord /faucet <address> command."
+      );
+    }
+  }
+  console.log("");
 
   console.log("2. Register a nonprofit");
   const nonprofitName = `Haawi Demo Water ${Date.now().toString(36)}`;
@@ -306,7 +326,7 @@ async function main() {
   console.log("");
 
   console.log("4. Fund the giving fund with tUSD8");
-  const amount = 3_000000n;
+  const amount = 1_000000n;
   const balance = await publicClient.readContract({
     address: deployment.token,
     abi: tokenAbi,
@@ -331,7 +351,7 @@ async function main() {
     } else {
       throw new Error(
         `Advisor has ${formatUnits(balance, 6)} tUSD8, needs ${formatUnits(amount, 6)}. ` +
-          `Mint test tUSD8 at https://faucet.qday.info or send some to ${accounts.advisor.address}.`
+          `Claim tUSD8 at https://faucet.qday.info (tUSD8 tab) or send some to ${accounts.advisor.address}.`
       );
     }
   }
@@ -339,7 +359,7 @@ async function main() {
   const deposit = await api<{ transactions: TxIntent[] }>(
     "POST",
     `/api/funds/${fundAddress}/deposit/intent`,
-    { from: accounts.advisor.address, amount: "3" }
+    { from: accounts.advisor.address, amount: "1" }
   );
   for (const tx of deposit.transactions) {
     await send(wallets.advisor, tx, "deposit");
@@ -350,7 +370,7 @@ async function main() {
   const grantIntent = await api<GrantIntentResponse>("POST", "/api/grants/intent", {
     fundAddress,
     nonprofitAddress: accounts.nonprofit.address,
-    amount: "1",
+    amount: "0.5",
     memo: "Clean water for the demo village",
   });
 
