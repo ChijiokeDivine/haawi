@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Hardhat workspace is linted and typechecked by its own toolchain.
+    "contracts/**",
   ]),
 ]);
 

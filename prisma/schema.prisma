@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum GrantStatus {
+  INTENT
+  SUBMITTED
+  CONFIRMED
+  FAILED
+  EXPIRED
+}
+
+model Nonprofit {
+  id           String   @id @default(cuid())
+  address      String   @unique
+  payout       String
+  name         String
+  slug         String   @unique
+  description  String?
+  website      String?
+  category     String?
+  logoUrl      String?
+  metadataHash String
+  metadataUri  String?
+  active          Boolean  @default(false)
+  registeredTx    String?
+  registeredBlock BigInt?
+  registeredAt    DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  grants Grant[]
+
+  @@index([active])
+  @@index([name])
+}
+
+model Fund {
+  id        String   @id @default(cuid())
+  address      String   @unique
+  advisor      String
+  name         String
+  createdBlock BigInt?
+  createdAt    DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  grants Grant[]
+
+  @@index([advisor])
+}
+
+model Grant {
+  id               String      @id @default(cuid())
+  grantId          String      @unique
+  fundAddress      String
+  nonprofitAddress String
+  amount           String
+  memo             String?
+  memoHash         String
+  status           GrantStatus @default(INTENT)
+  txHash           String?     @unique
+  blockNumber      BigInt?
+  signer           String?
+  nonce            String?
+  error            String?
+  expiresAt        DateTime?
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+  confirmedAt      DateTime?
+
+  fund      Fund?      @relation(fields: [fundAddress], references: [address])
+  nonprofit Nonprofit? @relation(fields: [nonprofitAddress], references: [address])
+
+  @@index([fundAddress])
+  @@index([nonprofitAddress])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model IndexerCursor {
+  id        String   @id
+  chainId   Int
+  contract  String
+  lastBlock BigInt
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  action    String
+  actor     String?
+  subject   String?
+  data      Json?
+  createdAt DateTime @default(now())
+
+  @@index([action])
+  @@index([subject])
+}
