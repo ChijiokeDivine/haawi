@@ -21,7 +21,14 @@ const schema = z.object({
   RELAYER_PRIVATE_KEY: z.string().optional(),
 });
 
-const parsed = schema.safeParse(process.env);
+// Vercel Postgres exposes POSTGRES_URL / POSTGRES_PRISMA_URL. Accept those so a
+// connected store works without manually copying the URL into DATABASE_URL.
+const databaseUrl =
+  process.env.DATABASE_URL ||
+  process.env.POSTGRES_URL ||
+  process.env.POSTGRES_PRISMA_URL;
+
+const parsed = schema.safeParse({ ...process.env, DATABASE_URL: databaseUrl });
 
 if (!parsed.success) {
   throw new Error(`Invalid environment: ${parsed.error.message}`);

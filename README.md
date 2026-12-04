@@ -211,6 +211,36 @@ Aevum notes:
   verification flow has been unreliable on Aevum. Source and commit links are
   the fallback.
 
+## Deploy to Vercel (one project)
+
+The API is a single Next.js app at the repository root, so the whole backend
+runs as one Vercel project. Contracts are deployed separately with Hardhat;
+Vercel hosts the API, database access, and the indexer cron.
+
+1. Create a Postgres database (Vercel Postgres/Neon, Supabase, or Railway).
+2. Import the repository into Vercel with the **root directory** set to the
+   repository root and the framework preset **Next.js**.
+3. Add the environment variables:
+   - `DATABASE_URL` — pooled runtime URL
+   - `DIRECT_URL` — direct (non-pooled) URL used by migrations
+   - `QDAY_RPC_URL`, `QDAY_CHAIN_ID`, `QDAY_EXPLORER_URL`, `QDAY_TUSD8_ADDRESS`
+   - `QDAY_REGISTRY_ADDRESS`, `QDAY_FUND_FACTORY_ADDRESS`, `QDAY_INDEXER_START_BLOCK`
+   - `RELAYER_PRIVATE_KEY` — optional, for gasless grants
+   - `CRON_SECRET` — random string; Vercel Cron sends it as a bearer token
+   - `CORS_ORIGINS` — optional frontend origin allowlist
+4. Vercel runs `pnpm vercel-build`, which applies migrations, generates the
+   Prisma client, and builds Next.js. No separate migration step is required.
+5. `vercel.json` registers a daily cron at `/api/cron/index`. The Hobby plan
+   only allows daily crons; on Pro, change the schedule to `0 * * * *` (hourly)
+   or `*/10 * * * *`. The demo also calls the index route itself, so the live
+   demo does not depend on the cron.
+6. Deploy the contracts first (`pnpm deploy:aevum`), then set the registry,
+   factory, and start-block variables. If you deploy Vercel first, chain routes
+   return `503 not_configured` until the addresses are set and you redeploy.
+
+The long-lived `pnpm indexer` worker is for local or self-hosted runs. On
+Vercel, the cron route is the indexer.
+
 ## API
 
 All responses are JSON unless noted. Errors use

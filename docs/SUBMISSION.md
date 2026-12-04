@@ -24,10 +24,11 @@ Deadline: **11 Dec 2026, 16:00 HKT (08:00 UTC)**.
    `/faucet <address>` command or ask the team to top it up.
 2. `pnpm deploy:aevum` — deploys, writes `contracts/deployments/aevum.json`,
    and syncs `.env`.
-3. `pnpm db:deploy` and `pnpm indexer` (or the cron route).
+3. Deploy the API as one Vercel project (see the README section). Vercel runs
+   `vercel-build`, which applies migrations and starts the daily index cron.
 4. `pnpm demo` — prints the explorer links for the grant.
-5. Copy the registry, factory, and grant links into the README and the
-   submission form.
+5. Copy the registry, factory, Vercel URL, and grant links into the README and
+   the submission form.
 
 ## Video outline (5–7 minutes)
 

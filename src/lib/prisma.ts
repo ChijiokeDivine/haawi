@@ -6,7 +6,11 @@ const globalForPrisma = globalThis as unknown as {
   prisma?: PrismaClient;
 };
 
-const adapter = new PrismaPg({ connectionString: env.DATABASE_URL });
+const adapter = new PrismaPg({
+  connectionString: env.DATABASE_URL,
+  // Serverless functions are short-lived; keep each instance to one connection.
+  max: process.env.VERCEL ? 1 : 10,
+});
 
 export const prisma =
   globalForPrisma.prisma ??

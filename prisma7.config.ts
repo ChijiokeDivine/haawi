@@ -3,12 +3,20 @@
 import "dotenv/config";
 import { defineConfig } from "prisma/config";
 
+// Prefer a direct (non-pooled) connection for migrations. On Vercel Postgres,
+// DATABASE_URL is the pooled runtime URL and DIRECT_URL is the direct one.
+const datasourceUrl =
+  process.env["DIRECT_URL"] ||
+  process.env["DATABASE_URL"] ||
+  process.env["POSTGRES_URL_NON_POOLING"] ||
+  process.env["POSTGRES_URL"];
+
 export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: {
     path: "prisma/migrations",
   },
   datasource: {
-    url: process.env["DATABASE_URL"],
+    url: datasourceUrl,
   },
 });
