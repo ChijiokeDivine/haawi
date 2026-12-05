@@ -147,7 +147,7 @@ export default function Home() {
               Your own giving fund. Deposit tUSD8, pick any nonprofit, and sign every grant right from your wallet. 
             </p>
             <a
-              href="#how"
+              href="/dashboard"
               className="mt-10 btn-3d  anim-cta"
             >
               <span className="md:block hidden">Get started</span><span className="md:hidden block">Get started</span>
