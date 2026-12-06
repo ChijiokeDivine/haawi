@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   BookOpen,
   Check,
-  CheckCircle2,
   Code2,
   Copy,
   Database,
@@ -192,7 +191,6 @@ export function DevelopersPage() {
 
   const chainUp = health?.chain.status === "up";
   const dbUp = health?.database === "up";
-  const healthy = Boolean(health?.ok);
 
   const baseUrl = DOCS_BASE_URL;
 
@@ -332,7 +330,7 @@ export function DevelopersPage() {
           ) : config ? (
             <div className="divide-y divide-line px-4">
               {[
-                { label: "Chain", value: config.chain.name, mono: false },
+                { label: "Chain", value: config.chain.name.replace(/\s*testnet$/i, ""), mono: false },
                 { label: "Chain ID", value: String(config.chain.id), mono: true },
                 { label: "Native token", value: config.chain.nativeSymbol, mono: true },
                 { label: "RPC", value: config.chain.rpcUrl, mono: true, href: config.chain.rpcUrl },
@@ -412,19 +410,12 @@ export function DevelopersPage() {
               </div>
             </div>
           ) : null}
-          <div className="border-t border-line p-3">
-            <p className="flex items-start gap-2 px-1 text-[10.5px] leading-4 text-muted">
-              <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
-              Addresses are public. The app never needs a private key or a server-side signer.
-            </p>
-          </div>
         </Card>
 
         <div className="space-y-5">
           <Card>
             <CardHeader
               title="Quick start"
-              description="Copy a request and run it"
               action={
                 <Tabs
                   value={snippet}
@@ -479,9 +470,6 @@ export function DevelopersPage() {
         <div className="flex flex-col gap-3 border-b border-line p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-[13px] font-semibold text-ink">HTTP endpoints</h2>
-            <p className="mt-0.5 text-[11px] text-muted">
-              {ENDPOINTS.length} routes · JSON in, JSON out · no API key
-            </p>
           </div>
           <Tabs
             value={group}

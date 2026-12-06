@@ -19,17 +19,14 @@ import {
   Plus,
   Settings2,
   Users,
-  Wallet,
 } from "lucide-react";
 import { cn, avatarColor, shortAddress } from "../_lib/format";
 import { EXPLORER_URL, FAUCET_URL } from "../_lib/wallet";
 import { useClickOutside } from "../_lib/hooks";
-import { useApp } from "./app-provider";
 import { useFund } from "./fund-provider";
 import { useWallet } from "./wallet-provider";
 import { Logo } from "./logo";
 import { Button, Tooltip } from "./ui";
-import { useToast } from "./toast-provider";
 
 const WORKSPACE_NAV = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
@@ -79,44 +76,11 @@ function WalletIdenticon({ address, size = 22 }: { address: string; size?: numbe
 
 function FundSwitcher({ onNavigate }: { onNavigate?: () => void }) {
   const { funds, fund, selectedAddress, selectFund } = useFund();
-  const { connected, connect, connecting } = useWallet();
-  const { toast } = useToast();
+  const { connected } = useWallet();
   const [open, setOpen] = useState(false);
   const ref = useClickOutside<HTMLDivElement>(() => setOpen(false), open);
 
-  const handleConnect = async () => {
-    const ok = await connect();
-    if (!ok) {
-      toast({
-        title: "Wallet not connected",
-        description: "Approve the connection request in your wallet to continue.",
-        tone: "error",
-      });
-    }
-  };
-
-  if (!connected) {
-    return (
-      <button
-        type="button"
-        onClick={handleConnect}
-        disabled={connecting}
-        className="flex w-full items-center gap-2.5 rounded-xl border border-dashed border-[#cfd8ea] bg-surface-3 px-3 py-2.5 text-left transition-colors hover:border-[#2a5ce6]/40 hover:bg-[#eef2ff]/50 focus-ring"
-      >
-        <span className="flex size-8 items-center justify-center rounded-lg bg-white text-[#2a5ce6] shadow-sm">
-          <Wallet className="size-4" aria-hidden="true" />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-[12.5px] font-semibold text-ink">
-            {connecting ? "Connecting…" : "Connect a wallet"}
-          </span>
-          <span className="block truncate text-[10.5px] text-muted">
-            Your fund lives in your wallet
-          </span>
-        </span>
-      </button>
-    );
-  }
+  if (!connected) return null;
 
   return (
     <div className="relative" ref={ref}>
@@ -246,7 +210,6 @@ export function Sidebar({
   reserveClose?: boolean;
 }) {
   const pathname = usePathname();
-  const { config, health } = useApp();
   const { address, connected } = useWallet();
 
   return (
@@ -258,9 +221,6 @@ export function Sidebar({
         )}
       >
         <Logo />
-        <span className="rounded-md border border-line bg-surface-3 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-muted">
-          Beta
-        </span>
       </div>
 
       <div className="px-3">
@@ -269,7 +229,7 @@ export function Sidebar({
 
       <nav className="scrollbar-none mt-4 min-h-0 flex-1 overflow-y-auto px-3 pb-4">
       
-        <div className="space-y-0.5">
+        <div className="space-y-1.5">
           {WORKSPACE_NAV.map((item) => (
             <NavItem
               key={item.href}
@@ -280,7 +240,7 @@ export function Sidebar({
           ))}
         </div>
 
-        <div className="space-y-0.5">
+        <div className="mt-6 space-y-1.5">
           {LEDGER_NAV.map((item) => (
             <NavItem
               key={item.href}
@@ -291,8 +251,7 @@ export function Sidebar({
           ))}
         </div>
 
-
-        <div className="space-y-0.5">
+        <div className="mt-6 space-y-1.5">
           {RESOURCE_LINKS.map((item) => (
             <a
               key={item.label}

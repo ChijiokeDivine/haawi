@@ -4,19 +4,16 @@ import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
   Building2,
-  Globe,
   HandCoins,
   MapPin,
   Plus,
   Search,
   ShieldCheck,
-  Sparkles,
-  Users,
 } from "lucide-react";
 import { api } from "../../_lib/api";
 import type { ListResponse, NonprofitDto } from "../../_lib/types";
 import { demoNonprofits } from "../../_lib/demo";
-import { cn, formatCompact, shortAddress } from "../../_lib/format";
+import { cn, shortAddress } from "../../_lib/format";
 import { useApi } from "../../_lib/hooks";
 import { useApp } from "../app-provider";
 import { useFund } from "../fund-provider";
@@ -28,7 +25,6 @@ import {
   Avatar,
   Badge,
   Button,
-  ButtonLink,
   Card,
   EmptyState,
   ErrorState,
@@ -131,14 +127,6 @@ export function NonprofitsPage() {
     return list;
   }, [nonprofits, search, category, sort]);
 
-  const spotlight = useMemo(
-    () =>
-      [...nonprofits]
-        .filter((item) => item.active)
-        .sort((a, b) => (b.grantCount ?? 0) - (a.grantCount ?? 0))[0] ?? null,
-    [nonprofits]
-  );
-
   const totalGrants = nonprofits.reduce((sum, item) => sum + (item.grantCount ?? 0), 0);
 
   return (
@@ -189,52 +177,6 @@ export function NonprofitsPage() {
           </Card>
         ))}
       </div>
-
-      {spotlight && !search && !category && (
-        <Card className="p-5 sm:p-6">
-          <div className="flex flex-wrap items-center gap-2">
-            {spotlight.category && <Badge tone="slate">{spotlight.category}</Badge>}
-            <Badge tone={spotlight.active ? "green" : "slate"} dot>
-              {spotlight.active ? "Active" : "Inactive"}
-            </Badge>
-            <span className="text-[10.5px] text-muted">
-              {spotlight.grantCount ?? 0} grants
-            </span>
-          </div>
-          <h2 className="mt-3 text-[22px] font-semibold tracking-[-0.02em] text-ink">
-            {spotlight.name}
-          </h2>
-          {spotlight.description && (
-            <p className="mt-1.5 max-w-[640px] text-[12.5px] leading-6 text-muted">
-              {spotlight.description}
-            </p>
-          )}
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <Button size="sm" onClick={() => setGrantTarget(spotlight)}>
-              <HandCoins className="size-3.5" aria-hidden="true" />
-              Grant
-            </Button>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => setSelected(spotlight)}
-            >
-              View details
-            </Button>
-            {spotlight.website && (
-              <a
-                href={spotlight.website}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 px-1.5 text-[11.5px] font-semibold text-[#2a5ce6] hover:underline"
-              >
-                <Globe className="size-3" aria-hidden="true" />
-                Website
-              </a>
-            )}
-          </div>
-        </Card>
-      )}
 
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
         <div className="relative flex-1 lg:max-w-[380px]">

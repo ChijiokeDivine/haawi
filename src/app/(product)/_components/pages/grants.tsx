@@ -8,7 +8,6 @@ import {
   HandCoins,
   Plus,
   Search,
-  SlidersHorizontal,
   Wallet,
 } from "lucide-react";
 import { api } from "../../_lib/api";
@@ -33,7 +32,6 @@ import {
 } from "../shared";
 import {
   Avatar,
-  Badge,
   Button,
   ButtonLink,
   Card,
@@ -172,7 +170,6 @@ export function GrantsPage() {
   const pending = grants.filter(
     (grant) => grant.status === "INTENT" || grant.status === "SUBMITTED"
   ).length;
-  const failed = grants.filter((grant) => grant.status === "FAILED").length;
   const successRate = grants.length
     ? Math.round((confirmed.length / grants.length) * 100)
     : 0;
@@ -221,15 +218,12 @@ export function GrantsPage() {
         title="Grants"
         actions={
           <>
-            <Button
-              variant="secondary"
-              size="md"
-              onClick={exportCsv}
-              disabled={filtered.length === 0}
-            >
-              <Download className="size-3.5" aria-hidden="true" />
-              Export
-            </Button>
+            {filtered.length > 0 && (
+              <Button variant="secondary" size="md" onClick={exportCsv}>
+                <Download className="size-3.5" aria-hidden="true" />
+                Export
+              </Button>
+            )}
             <Button size="md" onClick={() => openWizard()}>
               <Plus className="size-3.5" aria-hidden="true" />
               New grant
@@ -328,11 +322,6 @@ export function GrantsPage() {
           <EmptyState
             icon={<HandCoins className="size-5" aria-hidden="true" />}
             title={connected ? "No grants yet" : "Connect a wallet to see your grants"}
-            description={
-              connected
-                ? "Your first grant will be signed by your wallet, relayed or submitted, then confirmed onchain."
-                : "Connect the wallet that advises your fund to see its grant history."
-            }
             action={
               connected ? (
                 <Button size="sm" onClick={() => openWizard()}>
@@ -351,7 +340,6 @@ export function GrantsPage() {
           <EmptyState
             icon={<Search className="size-5" aria-hidden="true" />}
             title="No grants match this view"
-            description="Try a different status tab, clear the search, or create a new grant."
             action={
               <Button
                 variant="secondary"
@@ -496,14 +484,7 @@ export function GrantsPage() {
         )}
       </Card>
 
-      {!isDemo && (
-        <p className="flex items-start gap-1.5 text-[10.5px] leading-4 text-muted">
-          <SlidersHorizontal className="mt-0.5 size-3 shrink-0" aria-hidden="true" />
-          Every row is an indexed record. A missing row can mean the cron indexer has not
-          caught up yet, or that the transaction has not confirmed. Use the explorer link to
-          verify the chain directly.
-        </p>
-      )}
+
 
       <GrantWizard
         open={wizardOpen}

@@ -70,6 +70,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       refreshHealth,
       hideBalances,
       setHideBalances,
+      preview,
     ]
   );
 

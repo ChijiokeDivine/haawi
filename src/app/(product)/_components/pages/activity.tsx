@@ -4,15 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
-  CalendarDays,
   Download,
   FileCheck2,
   HandCoins,
   Plus,
   ReceiptText,
   Search,
-  Sparkles,
   Users,
 } from "lucide-react";
 import type { GrantDto, ListResponse } from "../../_lib/types";
@@ -29,7 +26,6 @@ import {
 import { useApi } from "../../_lib/hooks";
 import { useApp } from "../app-provider";
 import { useFund } from "../fund-provider";
-import { useWallet } from "../wallet-provider";
 import { GrantDrawer } from "../grant-drawer";
 import { GrantWizard } from "../grant-wizard";
 import { PageHeader, StatusBadge } from "../shared";
@@ -55,7 +51,6 @@ const MONTHS = 6;
 export function ActivityPage() {
   const { preview } = useApp();
   const { fund, isDemo } = useFund();
-  const { connected } = useWallet();
 
   const [filter, setFilter] = useState<Filter>("ALL");
   const [range, setRange] = useState<Range>("90");
@@ -162,6 +157,7 @@ export function ActivityPage() {
   }, [confirmed, grants, now]);
 
   const peak = Math.max(...monthly.map((bucket) => bucket.value), 1);
+  const monthlyTotal = monthly.reduce((sum, bucket) => sum + bucket.value, 0);
 
   const exportCsv = () => {
     const rows: string[][] = [
@@ -198,15 +194,12 @@ export function ActivityPage() {
       <PageHeader
         title="Activity"
         actions={
-          <Button
-            variant="secondary"
-            size="md"
-            onClick={exportCsv}
-            disabled={filtered.length === 0}
-          >
-            <Download className="size-3.5" aria-hidden="true" />
-            Export CSV
-          </Button>
+          filtered.length > 0 ? (
+            <Button variant="secondary" size="md" onClick={exportCsv}>
+              <Download className="size-3.5" aria-hidden="true" />
+              Export CSV
+            </Button>
+          ) : null
         }
       />
 
@@ -251,10 +244,11 @@ export function ActivityPage() {
         ))}
       </div>
 
+      {monthlyTotal > 0 && (
       <Card>
           <CardHeader
             title="Giving cadence"
-            action={<Badge tone="slate">{formatCompact(monthly.reduce((sum, item) => sum + item.value, 0))} total</Badge>}
+            action={<Badge tone="slate">{formatCompact(monthlyTotal)} total</Badge>}
           />
           <div className="p-4 sm:p-5">
             <div className="flex h-[140px] items-end gap-2 sm:gap-3">
@@ -305,6 +299,7 @@ export function ActivityPage() {
             </div>
           </div>
       </Card>
+      )}
 
       <Card className="overflow-hidden">
         <div className="flex flex-col gap-3 border-b border-line p-4 lg:flex-row lg:items-center lg:justify-between">
@@ -374,13 +369,6 @@ export function ActivityPage() {
           <EmptyState
             icon={<Search className="size-5" aria-hidden="true" />}
             title={grants.length === 0 ? "The ledger is empty" : "No entries in this view"}
-            description={
-              grants.length === 0
-                ? connected
-                  ? "Your first signed grant will appear here as soon as it is submitted."
-                  : "Connect a wallet to load the ledger for your fund."
-                : "Try a wider date range, another status, or clear the search."
-            }
             action={
               grants.length === 0 ? (
                 <Button size="sm" onClick={() => setWizardOpen(true)}>

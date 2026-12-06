@@ -10,11 +10,7 @@ import {
   Check,
   HandCoins,
   Landmark,
-  Lock,
   Plus,
-  ShieldCheck,
-  Sparkles,
-  Users,
   Wallet,
 } from "lucide-react";
 import type { GrantDto, ListResponse } from "../../_lib/types";
@@ -47,9 +43,7 @@ import {
 import {
   AddressChip,
   Avatar,
-  Badge,
   Button,
-  ButtonLink,
   Card,
   CardHeader,
   EmptyState,
@@ -59,7 +53,7 @@ import {
 } from "../ui";
 
 export function FundPage() {
-  const { preview, config, contractsReady } = useApp();
+  const { preview, config } = useApp();
   const {
     fund,
     funds,
@@ -136,7 +130,7 @@ export function FundPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={fund ? fund.name : "Open your giving fund"}
+        title={fund ? fund.name : "Giving fund"}
         actions={
           fund ? (
             <>
@@ -161,12 +155,7 @@ export function FundPage() {
                 New grant
               </Button>
             </>
-          ) : (
-            <Button size="md" onClick={() => setCreateOpen(true)}>
-              <Landmark className="size-3.5" aria-hidden="true" />
-              Open a fund
-            </Button>
-          )
+          ) : null
         }
       />
 

@@ -5,9 +5,6 @@ import {
   BookOpen,
   Code2,
   Droplets,
-  Mail,
-  ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import { EXPLORER_URL, FAUCET_URL } from "../_lib/wallet";
 import { Modal } from "./ui";

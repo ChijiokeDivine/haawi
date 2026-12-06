@@ -25,7 +25,7 @@ import { cn } from "../_lib/format";
 import { FAUCET_URL, EXPLORER_URL } from "../_lib/wallet";
 import { useApp } from "./app-provider";
 import { useWallet } from "./wallet-provider";
-import { Modal, Kbd } from "./ui";
+import { Modal } from "./ui";
 
 interface CommandItem {
   id: string;

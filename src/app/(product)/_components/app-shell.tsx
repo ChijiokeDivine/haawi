@@ -24,7 +24,6 @@ import { NotificationBell } from "./notification-bell";
 import { SettingsModal } from "./settings-modal";
 import { Sidebar } from "./sidebar";
 import { useToast } from "./toast-provider";
-import { Kbd } from "./ui";
 import { WalletButton } from "./wallet-button";
 
 const PAGE_TITLES: Record<string, string> = {

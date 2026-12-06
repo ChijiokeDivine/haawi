@@ -6,17 +6,8 @@ import {
   ArrowDownToLine,
   ArrowRight,
   ArrowUpRight,
-  ArrowUpFromLine,
-  Check,
-  CircleDollarSign,
-  Clock3,
   HandCoins,
-  Landmark,
   Plus,
-  ShieldCheck,
-  Sparkles,
-  Users,
-  Wallet,
 } from "lucide-react";
 import { useApi } from "../../_lib/hooks";
 import type {
@@ -36,7 +27,6 @@ import {
 import { useApp } from "../app-provider";
 import { useFund } from "../fund-provider";
 import { useWallet } from "../wallet-provider";
-import { useToast } from "../toast-provider";
 import {
   Money,
   PageHeader,
@@ -44,14 +34,12 @@ import {
 } from "../shared";
 import {
   Avatar,
-  Badge,
   Button,
   ButtonLink,
   Card,
   CardHeader,
   EmptyState,
   ErrorState,
-  Progress,
   Skeleton,
 } from "../ui";
 
@@ -108,10 +96,9 @@ function AllocationRing({
 }
 
 export function OverviewPage() {
-  const { connected, connect, connecting } = useWallet();
-  const { preview, health, config, contractsReady } = useApp();
+  const { connected } = useWallet();
+  const { preview } = useApp();
   const { fund, isDemo, loading: fundLoading, error: fundError, refresh } = useFund();
-  const { toast } = useToast();
 
   const grantsQuery = useApi<ListResponse<GrantDto>>(
     fund && !isDemo ? `/api/grants?fund=${fund.address}&limit=100` : null,
@@ -130,16 +117,12 @@ export function OverviewPage() {
   }, [nonprofitsQuery.data, isDemo, preview]);
 
   const confirmed = grants.filter((grant) => grant.status === "CONFIRMED");
-  const pending = grants.filter(
-    (grant) => grant.status === "INTENT" || grant.status === "SUBMITTED"
-  );
   const totalGranted = confirmed.reduce(
     (sum, grant) => sum + Number(grant.amountFormatted),
     0
   );
   const supported = new Set(confirmed.map((grant) => grant.nonprofitAddress)).size;
   const deposited = Number(fund?.totalDeposited ?? 0);
-  const available = fund?.balance ? Number(fund.balance) : 0;
 
   const byCategory = useMemo(() => {
     const map = new Map<string, number>();
@@ -157,18 +140,6 @@ export function OverviewPage() {
 
   const categoryTotal = byCategory.reduce((sum, [, value]) => sum + value, 0);
   const recent = grants.slice(0, 5);
-  const hasFund = Boolean(fund);
-
-  const handleConnect = async () => {
-    const ok = await connect();
-    if (!ok) {
-      toast({
-        title: "Wallet not connected",
-        description: "Approve the connection request in your wallet to continue.",
-        tone: "error",
-      });
-    }
-  };
 
   const greeting = connected ? "Welcome back" : "Your giving fund";
 
@@ -192,12 +163,7 @@ export function OverviewPage() {
                 New grant
               </ButtonLink>
             </>
-          ) : (
-            <Button variant="secondary" size="md" onClick={() => void handleConnect()} loading={connecting}>
-              <Wallet className="size-3.5" aria-hidden="true" />
-              Connect wallet
-            </Button>
-          )
+          ) : null
         }
       />
 
@@ -288,50 +254,7 @@ export function OverviewPage() {
         </div>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {[
-          {
-            label: "Total granted",
-            value: `${formatToken(fund?.totalGranted ?? totalGranted)} tUSD8`,
-            icon: HandCoins,
-            tone: "bg-[#eef2ff] text-[#2a5ce6]",
-          },
-          {
-            label: "Available balance",
-            value: `${formatToken(fund?.balance ?? available)} tUSD8`,
-            icon: CircleDollarSign,
-            tone: "bg-emerald-50 text-emerald-700",
-          },
-          {
-            label: "Grants made",
-            value: String(grants.filter((grant) => grant.status === "CONFIRMED").length),
-            icon: Landmark,
-            tone: "bg-violet-50 text-violet-700",
-          },
-          {
-            label: "Pending",
-            value: String(pending.length),
-            icon: Clock3,
-            tone: "bg-amber-50 text-amber-700",
-          },
-        ].map((stat) => (
-          <Card key={stat.label} className="p-4">
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="text-[11px] font-medium text-muted">{stat.label}</p>
-                <p className="mt-1.5 tabular text-[20px] font-semibold tracking-[-0.02em] text-ink">
-                  {stat.value}
-                </p>
-              </div>
-              <span className={cn("flex size-8 items-center justify-center rounded-lg", stat.tone)}>
-                <stat.icon className="size-4" aria-hidden="true" />
-              </span>
-            </div>
-          </Card>
-        ))}
-      </div>
-
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(320px,1fr)]">
+      <div className={cn("gap-5", byCategory.length > 0 && "grid xl:grid-cols-[minmax(0,1.6fr)_minmax(320px,1fr)]")}>
         <div className="space-y-5">
           <Card className="overflow-hidden">
             <CardHeader
@@ -418,6 +341,7 @@ export function OverviewPage() {
 
         </div>
 
+        {byCategory.length > 0 && (
         <div className="space-y-5">
           <Card>
             <CardHeader title="Giving by cause" />
@@ -459,6 +383,7 @@ export function OverviewPage() {
           </Card>
 
         </div>
+        )}
       </div>
     </div>
   );
