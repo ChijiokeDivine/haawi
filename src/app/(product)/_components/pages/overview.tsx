@@ -201,14 +201,16 @@ export function OverviewPage() {
             </div>
 
             <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11.5px] text-white/55">
-              <span>
-                <span className="text-white/40">Deposited</span>{" "}
+              <span className="inline-flex items-center gap-1.5" title="Deposited">
+                <ArrowDownToLine className="size-3.5 text-white/40" aria-hidden="true" />
+                <span className="sr-only">Deposited</span>
                 <span className="tabular font-semibold text-white/85">
                   {formatToken(fund?.totalDeposited ?? "0")} tUSD8
                 </span>
               </span>
-              <span>
-                <span className="text-white/40">Granted</span>{" "}
+              <span className="inline-flex items-center gap-1.5" title="Granted">
+                <HandCoins className="size-3.5 text-white/40" aria-hidden="true" />
+                <span className="sr-only">Granted</span>
                 <span className="tabular font-semibold text-white/85">
                   {formatToken(
                     fund?.totalGranted ?? (totalGranted ? String(totalGranted) : "0")
