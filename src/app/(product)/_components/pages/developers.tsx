@@ -236,7 +236,7 @@ export function DevelopersPage() {
               href="/api/openapi"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-9 items-center gap-1.5 rounded-[9px] bg-[#2a5ce6] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#1f4bcc]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-[6px] bg-[#2a5ce6] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#1f4bcc]"
             >
               <BookOpen className="size-3.5" aria-hidden="true" />
               OpenAPI
@@ -322,7 +322,7 @@ export function DevelopersPage() {
             </div>
           ) : configError ? (
             <div className="p-4">
-              <p className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-[11.5px] leading-5 text-rose-700">
+              <p className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-3 text-[11.5px] leading-5 text-rose-700">
                 <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                 {configError}
               </p>
@@ -557,7 +557,7 @@ export function DevelopersPage() {
             href={link.href}
             target={link.external ? "_blank" : undefined}
             rel={link.external ? "noreferrer" : undefined}
-            className="group flex items-start gap-3 rounded-xl border border-line bg-white p-4 transition-colors hover:border-[#cfd8ea] hover:bg-surface-3"
+            className="group flex items-start gap-3 rounded-lg border border-line bg-white p-4 transition-colors hover:border-[#cfd8ea] hover:bg-surface-3"
           >
             <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#eef2ff] text-[#2a5ce6]">
               <link.icon className="size-4" aria-hidden="true" />

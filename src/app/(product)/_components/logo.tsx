@@ -3,7 +3,7 @@ import Link from "next/link";
 export function LogoMark({ className = "size-8" }: { className?: string }) {
   return (
     <span
-      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-[#2a5ce6] ${className}`}
+      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[6px] bg-[#2a5ce6] ${className}`}
       aria-hidden="true"
     >
       <svg viewBox="0 0 64 64" className="size-[68%]" fill="none">

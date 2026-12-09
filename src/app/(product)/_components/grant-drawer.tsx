@@ -109,7 +109,7 @@ export function GrantDrawer({
           <Skeleton className="h-32 w-full" />
         </div>
       ) : query.error && !grant ? (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-[12px] text-rose-700">
+        <div className="rounded-lg border border-rose-200 bg-rose-50 p-4 text-[12px] text-rose-700">
           {query.error}
         </div>
       ) : grant ? (
@@ -186,7 +186,7 @@ export function GrantDrawer({
           </div>
 
           {grant.error && (
-            <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3">
+            <div className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 p-3">
               <TriangleAlert className="mt-0.5 size-4 shrink-0 text-rose-600" aria-hidden="true" />
               <div>
                 <p className="text-[11.5px] font-semibold text-rose-800">Last error</p>
@@ -197,7 +197,7 @@ export function GrantDrawer({
             </div>
           )}
 
-          <div className="rounded-xl border border-line px-4">
+          <div className="rounded-lg border border-line px-4">
             <KeyValueRow label="Nonprofit">
               <Link
                 href={`/nonprofits?address=${grant.nonprofitAddress}`}
@@ -254,7 +254,7 @@ export function GrantDrawer({
               href={grant.txUrl}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center justify-between rounded-xl border border-line bg-white px-3.5 py-3 text-[12px] font-semibold text-ink transition-colors hover:border-[#cfd8ea] hover:bg-surface-3"
+              className="flex items-center justify-between rounded-lg border border-line bg-white px-3.5 py-3 text-[12px] font-semibold text-ink transition-colors hover:border-[#cfd8ea] hover:bg-surface-3"
             >
               <span className="flex items-center gap-2">
                 <Link2 className="size-4 text-[#2a5ce6]" aria-hidden="true" />
@@ -265,7 +265,7 @@ export function GrantDrawer({
           )}
 
           {grant.status === "INTENT" && (
-            <div className="rounded-xl border border-amber-200 bg-amber-50 p-3.5">
+            <div className="rounded-lg border border-amber-200 bg-amber-50 p-3.5">
               <p className="flex items-start gap-2 text-[11.5px] leading-5 text-amber-800">
                 <Clock3 className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
                 This intent was created but not submitted. Sign it again from the grant

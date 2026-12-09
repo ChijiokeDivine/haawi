@@ -36,8 +36,8 @@ export function Header() {
           >
             API docs
           </a>
-          <a href="#how" className="btn-3d btn-3d--sm">
-            See how it works
+          <a href="/dashboard" className="btn-3d btn-3d--sm">
+            Get started
           </a>
         </div>
 

@@ -307,7 +307,7 @@ export function GrantsPage() {
           <div className="space-y-3 p-5">
             {Array.from({ length: 6 }).map((_, index) => (
               <div key={index} className="flex items-center gap-3">
-                <Skeleton className="size-9 rounded-[10px]" />
+                <Skeleton className="size-9 rounded-[6px]" />
                 <div className="flex-1 space-y-2">
                   <Skeleton className="h-3 w-1/3" />
                   <Skeleton className="h-2.5 w-1/5" />

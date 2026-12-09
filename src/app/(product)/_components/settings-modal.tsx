@@ -79,7 +79,7 @@ export function SettingsModal({
           <h3 className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#94a1b8]">
             Display
           </h3>
-          <div className="mt-3 space-y-1 rounded-xl border border-line">
+          <div className="mt-3 space-y-1 rounded-lg border border-line">
             <div className="flex items-center gap-3 border-b border-line px-4 py-3.5">
               <span className="flex size-8 items-center justify-center rounded-lg bg-surface-3 text-[#5c6b85]">
                 {hideBalances ? (
@@ -103,7 +103,7 @@ export function SettingsModal({
           <h3 className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#94a1b8]">
             Wallet
           </h3>
-          <div className="mt-3 rounded-xl border border-line p-4">
+          <div className="mt-3 rounded-lg border border-line p-4">
             {connected && address ? (
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-3">
@@ -172,7 +172,7 @@ export function SettingsModal({
           <h3 className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#94a1b8]">
             Network
           </h3>
-          <div className="mt-3 divide-y divide-line rounded-xl border border-line px-4">
+          <div className="mt-3 divide-y divide-line rounded-lg border border-line px-4">
             <div className="flex items-center justify-between py-2.5">
               <span className="text-[12px] text-muted">Network</span>
               <span className="text-[12.5px] font-semibold text-ink">
@@ -224,7 +224,7 @@ export function SettingsModal({
           <h3 className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#94a1b8]">
             Local data
           </h3>
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line p-4">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line p-4">
             <div className="flex items-start gap-2.5">
               <ShieldCheck className="mt-0.5 size-4 text-emerald-600" aria-hidden="true" />
               <div>

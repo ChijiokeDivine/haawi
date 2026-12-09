@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState, useSyncExternalStore, useRef, useEffect } from "react";
 import Lenis from "lenis";
 import { Header } from "./components/Header";
@@ -130,8 +131,8 @@ export default function Home() {
         {/* Hero section with background image */}
         <section className="relative"  >
 
-          <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-end px-4 pt-20 md:pb-20 pb-36  text-center sm:px-6 md:h-[90vh] h-[80vh]">
-            <h1 className="text-[40px] anim-h1 font-normal leading-[1.05] text-[#FFFFFF] sm:text-[60px] md:text-[65px] lg:text-[65px] xl:text-[70px] pt-12  md:pt-20">
+          <div className="mx-auto flex min-h-[80vh] max-w-[1600px] flex-col items-center justify-center px-4 py-16 text-center sm:px-6 md:min-h-[90vh] md:py-20">
+            <h1 className="text-[40px] anim-h1 font-normal leading-[1.05] text-[#FFFFFF] sm:text-[60px] md:text-[65px] lg:text-[65px] xl:text-[70px] ">
               Give to causes
               <span className="inline max-[349px]:inline">&nbsp;</span>
               <br className="block max-[349px]:hidden" />
@@ -144,13 +145,21 @@ export default function Home() {
             <p className="mt-9 anim-p max-w-[540px] text-[16px] text-[#FFFFFF] md:text-[15px]">
               Your own giving fund. Deposit tUSD8, pick any nonprofit, and sign every grant right from your wallet. 
             </p>
-            <a
+            <Link
               href="/dashboard"
-              className="mt-10 btn-3d  anim-cta"
+              aria-label="Open the Haawi dashboard"
+              className="mt-10 w-full max-w-[900px] anim-cta"
             >
-              <span className="md:block hidden">Get started</span><span className="md:hidden block">Get started</span>
-             
-            </a>
+              <Image
+                src="/dashboard-img.png"
+                alt="Haawi dashboard showing a giving fund and recent grants"
+                width={2560}
+                height={1600}
+                priority
+                sizes="(min-width: 1100px) 1000px, 100vw"
+                className="h-auto w-full rounded-xl shadow-[0_26px_80px_-24px_rgba(0,0,0,0.7)]"
+              />
+            </Link>
           </div>
         </section>
       </div>
@@ -181,7 +190,7 @@ export default function Home() {
                 <p className="text-xl text-neutral-800">
                   Direct grants to any cause.
                 </p>
-                <div className="relative mt-auto aspect-[4/3] w-full overflow-hidden rounded-xl  flex items-center justify-center">
+                <div className="relative mt-auto aspect-[4/3] w-full overflow-hidden rounded-lg  flex items-center justify-center">
                   <Image
                   fill
                     sizes="(min-width: 768px) 50vw, 100vw"
@@ -203,7 +212,7 @@ export default function Home() {
                 <p className="text-xl text-neutral-800">
                   Fund any nonprofit, anywhere
                 </p>
-                <div className="relative mt-auto aspect-[4/3]  w-full overflow-hidden rounded-xl flex items-center justify-center">
+                <div className="relative mt-auto aspect-[4/3]  w-full overflow-hidden rounded-lg flex items-center justify-center">
                   <Image
                   fill
                     sizes="(min-width: 768px) 50vw, 100vw"
@@ -282,7 +291,7 @@ export default function Home() {
           {/* Image cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             {/* Give without any middleman. */}
-            <div className="relative rounded-xl overflow-hidden aspect-[4/5] sm:aspect-[3/4] group">
+            <div className="relative rounded-lg overflow-hidden aspect-[4/5] sm:aspect-[3/4] group">
               <Image
               fill
                 sizes="(min-width: 640px) 50vw, 100vw"
@@ -304,7 +313,7 @@ export default function Home() {
                   </button>
                   {/* Tooltip */}
                   {secondTooltipOpen && (
-                    <div className="absolute bottom-full left-0 mb-3 w-72 sm:w-80 bg-white rounded-xl shadow-2xl p-5 z-20">
+                    <div className="absolute bottom-full left-0 mb-3 w-72 sm:w-80 bg-white rounded-lg shadow-2xl p-5 z-20">
                       <div className="absolute -bottom-2 left-4 w-4 h-4 bg-white rotate-45" />
                       <p className="text-gray-800 text-sm leading-relaxed">
                         Pick any nonprofit and sign one grant. The money moves straight from your fund to theirs in seconds. No approval queue, no platform deciding who gets paid, and a public record anyone can check.
@@ -316,7 +325,7 @@ export default function Home() {
             </div>
 
             {/* Grant out, without the wait */}
-            <div className="relative rounded-xl overflow-hidden aspect-[4/5] sm:aspect-[3/4] group">
+            <div className="relative rounded-lg overflow-hidden aspect-[4/5] sm:aspect-[3/4] group">
               <Image
               fill
                 sizes="(min-width: 640px) 50vw, 100vw"
@@ -338,7 +347,7 @@ export default function Home() {
                   </button>
                   {/* Tooltip */}
                   {tooltipOpen && (
-                    <div className="absolute bottom-full left-0 mb-3 w-72 sm:w-80 bg-white rounded-xl shadow-2xl p-5 z-20">
+                    <div className="absolute bottom-full left-0 mb-3 w-72 sm:w-80 bg-white rounded-lg shadow-2xl p-5 z-20">
                       <div className="absolute -bottom-2 left-4 w-4 h-4 bg-white rotate-45" />
                       <p className="text-gray-800 text-sm leading-relaxed">
                         Save a grant as a template, sign it when you are ready, and let the relayer cover the gas. Every grant gets a unique id, a deadline, and a memo hash, so it cannot be replayed. You can also submit it yourself.

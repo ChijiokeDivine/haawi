@@ -394,7 +394,7 @@ export function NonprofitWizard({
                 </Field>
               </div>
 
-              <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3">
+              <div className="flex items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-3">
                 <TriangleAlert
                   className="mt-0.5 size-4 shrink-0 text-amber-600"
                   aria-hidden="true"
@@ -427,7 +427,7 @@ export function NonprofitWizard({
                 />
               </Field>
 
-              <div className="rounded-xl border border-line">
+              <div className="rounded-lg border border-line">
                 <label className="flex cursor-pointer items-start gap-3 p-3.5">
                   <input
                     type="checkbox"
@@ -474,7 +474,7 @@ export function NonprofitWizard({
               )}
 
               {!connected && (
-                <div className="flex items-center justify-between gap-2 rounded-xl border border-line px-3.5 py-3">
+                <div className="flex items-center justify-between gap-2 rounded-lg border border-line px-3.5 py-3">
                   <p className="text-[11.5px] text-muted">
                     Connect the admin wallet to register.
                   </p>
@@ -486,7 +486,7 @@ export function NonprofitWizard({
               )}
 
               {!contractsReady && (
-                <p className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-[11px] leading-5 text-amber-800">
+                <p className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-3 text-[11px] leading-5 text-amber-800">
                   <Sparkles className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                   The registry contract is not configured in this environment, so onchain
                   registration is disabled.
@@ -497,7 +497,7 @@ export function NonprofitWizard({
 
           {step === 2 && (
             <div className="space-y-4">
-              <div className="rounded-xl border border-line p-4">
+              <div className="rounded-lg border border-line p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#94a1b8]">
@@ -537,7 +537,7 @@ export function NonprofitWizard({
                 </div>
               </div>
 
-              <div className="flex items-start gap-2.5 rounded-xl border border-[#cddaff] bg-[#f4f7ff] px-3.5 py-3">
+              <div className="flex items-start gap-2.5 rounded-lg border border-[#cddaff] bg-[#f4f7ff] px-3.5 py-3">
                 <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#2a5ce6]" aria-hidden="true" />
                 <p className="text-[11px] leading-5 text-[#33436a]">
                   Registration is a normal contract call: you pay gas and the entry becomes
@@ -546,7 +546,7 @@ export function NonprofitWizard({
               </div>
 
               {connected && !correctChain && (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-3">
                   <p className="flex items-center gap-2 text-[11.5px] text-rose-700">
                     <TriangleAlert className="size-3.5" aria-hidden="true" />
                     Your wallet is on another network.
@@ -565,14 +565,14 @@ export function NonprofitWizard({
               )}
 
               {phase && (
-                <p className="flex items-center gap-2 rounded-xl border border-[#cddaff] bg-[#f4f7ff] px-3.5 py-3 text-[11.5px] font-medium text-[#2a5ce6]">
+                <p className="flex items-center gap-2 rounded-lg border border-[#cddaff] bg-[#f4f7ff] px-3.5 py-3 text-[11.5px] font-medium text-[#2a5ce6]">
                   <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
                   {phase}
                 </p>
               )}
 
               {error && (
-                <p className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-[11.5px] leading-5 text-rose-700">
+                <p className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-3 text-[11.5px] leading-5 text-rose-700">
                   <CircleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
                   {error}
                 </p>

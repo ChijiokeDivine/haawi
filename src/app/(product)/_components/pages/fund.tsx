@@ -167,7 +167,7 @@ export function FundPage() {
               type="button"
               onClick={() => selectFund(item.address)}
               className={cn(
-                "flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-left transition-colors",
+                "flex shrink-0 items-center gap-2 rounded-lg border px-3 py-2 text-left transition-colors",
                 item.address === selectedAddress
                   ? "border-[#2a5ce6] bg-[#eef2ff]/60"
                   : "border-line bg-white hover:border-[#cfd8ea]"
@@ -267,19 +267,19 @@ export function FundPage() {
                 </div>
 
                 <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  <div className="rounded-xl border border-line bg-white p-3">
+                  <div className="rounded-lg border border-line bg-white p-3">
                     <p className="text-[10px] font-medium text-muted">Total deposited</p>
                     <p className="mt-1 tabular text-[14px] font-semibold text-ink">
                       {formatToken(fund.totalDeposited)} tUSD8
                     </p>
                   </div>
-                  <div className="rounded-xl border border-line bg-white p-3">
+                  <div className="rounded-lg border border-line bg-white p-3">
                     <p className="text-[10px] font-medium text-muted">Total granted</p>
                     <p className="mt-1 tabular text-[14px] font-semibold text-ink">
                       {formatToken(fund.totalGranted)} tUSD8
                     </p>
                   </div>
-                  <div className="col-span-2 rounded-xl border border-line bg-white p-3 sm:col-span-1">
+                  <div className="col-span-2 rounded-lg border border-line bg-white p-3 sm:col-span-1">
                     <p className="text-[10px] font-medium text-muted">Grants signed</p>
                     <p className="mt-1 tabular text-[14px] font-semibold text-ink">
                       {fund.grantCount ?? confirmed.length}
@@ -356,7 +356,7 @@ export function FundPage() {
                 <div className="space-y-3 p-5">
                   {Array.from({ length: 4 }).map((_, index) => (
                     <div key={index} className="flex items-center gap-3">
-                      <Skeleton className="size-9 rounded-[10px]" />
+                      <Skeleton className="size-9 rounded-[6px]" />
                       <div className="flex-1 space-y-2">
                         <Skeleton className="h-3 w-1/3" />
                         <Skeleton className="h-2.5 w-1/4" />

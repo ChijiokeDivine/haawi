@@ -456,7 +456,7 @@ export function GrantWizard({
       {step === 0 && (
         <div className="space-y-3">
           {funds.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#cfd8ea] bg-surface-3 px-5 py-8 text-center">
+            <div className="rounded-lg border border-dashed border-[#cfd8ea] bg-surface-3 px-5 py-8 text-center">
               <Landmark className="mx-auto size-7 text-[#94a1b8]" aria-hidden="true" />
               <p className="mt-3 text-[13px] font-semibold text-ink">No fund yet</p>
               <p className="mx-auto mt-1 max-w-[320px] text-[12px] leading-5 text-muted">
@@ -481,7 +481,7 @@ export function GrantWizard({
                     type="button"
                     onClick={() => setFundAddress(item.address)}
                     className={cn(
-                      "flex w-full items-center gap-3 rounded-xl border p-3.5 text-left transition-colors",
+                      "flex w-full items-center gap-3 rounded-lg border p-3.5 text-left transition-colors",
                       active
                         ? "border-[#2a5ce6] bg-[#eef2ff]/55 ring-1 ring-[#2a5ce6]/20"
                         : "border-line bg-white hover:border-[#cfd8ea] hover:bg-surface-3"
@@ -489,7 +489,7 @@ export function GrantWizard({
                   >
                     <span
                       className={cn(
-                        "flex size-10 shrink-0 items-center justify-center rounded-xl",
+                        "flex size-10 shrink-0 items-center justify-center rounded-lg",
                         active ? "bg-[#2a5ce6] text-white" : "bg-surface-2 text-[#5c6b85]"
                       )}
                     >
@@ -542,7 +542,7 @@ export function GrantWizard({
           </div>
 
           {manual ? (
-            <div className="rounded-xl border border-line bg-surface-3/60 p-4">
+            <div className="rounded-lg border border-line bg-surface-3/60 p-4">
               <Field
                 label="Nonprofit admin address"
                 htmlFor="grant-nonprofit-address"
@@ -569,7 +569,7 @@ export function GrantWizard({
               )}
             </div>
           ) : filteredNonprofits.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#cfd8ea] bg-surface-3 px-5 py-8 text-center">
+            <div className="rounded-lg border border-dashed border-[#cfd8ea] bg-surface-3 px-5 py-8 text-center">
               <p className="text-[12.5px] font-semibold text-ink">No matching nonprofits</p>
               <p className="mt-1 text-[11.5px] text-muted">
                 Try another search, or paste an admin address directly.
@@ -585,7 +585,7 @@ export function GrantWizard({
                     type="button"
                     onClick={() => setNonprofit(item)}
                     className={cn(
-                      "flex w-full items-start gap-3 rounded-xl border p-3 text-left transition-colors",
+                      "flex w-full items-start gap-3 rounded-lg border p-3 text-left transition-colors",
                       active
                         ? "border-[#2a5ce6] bg-[#eef2ff]/55 ring-1 ring-[#2a5ce6]/20"
                         : "border-line bg-white hover:border-[#cfd8ea] hover:bg-surface-3"
@@ -618,7 +618,7 @@ export function GrantWizard({
 
       {step === 2 && (
         <div className="space-y-4">
-          <div className="rounded-xl border border-line bg-surface-3/60 p-4">
+          <div className="rounded-lg border border-line bg-surface-3/60 p-4">
             <div className="flex items-center justify-between">
               <span className="text-[11.5px] text-muted">Available in this fund</span>
               <span className="tabular text-[13px] font-semibold text-ink">
@@ -683,7 +683,7 @@ export function GrantWizard({
             />
           </Field>
 
-          <div className="flex items-start gap-2.5 rounded-xl border border-line bg-surface-3 px-3.5 py-3">
+          <div className="flex items-start gap-2.5 rounded-lg border border-line bg-surface-3 px-3.5 py-3">
             <Zap className="mt-0.5 size-4 shrink-0 text-[#2a5ce6]" aria-hidden="true" />
             <p className="text-[11px] leading-5 text-ink-soft">
               <span className="font-semibold text-ink">No approval queue.</span> The intent
@@ -696,7 +696,7 @@ export function GrantWizard({
 
       {step === 3 && (
         <div className="space-y-4">
-          <div className="rounded-xl border border-line p-4">
+          <div className="rounded-lg border border-line p-4">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
                 <Avatar
@@ -744,7 +744,7 @@ export function GrantWizard({
             </div>
           </div>
 
-          <div className="flex items-start gap-2.5 rounded-xl border border-[#cddaff] bg-[#f4f7ff] px-3.5 py-3">
+          <div className="flex items-start gap-2.5 rounded-lg border border-[#cddaff] bg-[#f4f7ff] px-3.5 py-3">
             <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#2a5ce6]" aria-hidden="true" />
             <p className="text-[11px] leading-5 text-[#33436a]">
               Signing is free and off-chain. The signature is bound to this fund, nonprofit,
@@ -754,7 +754,7 @@ export function GrantWizard({
           </div>
 
           {!correctChain && connected && (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-3">
               <p className="flex items-center gap-2 text-[11.5px] text-rose-700">
                 <TriangleAlert className="size-3.5" aria-hidden="true" />
                 Your wallet is on another network.
@@ -773,7 +773,7 @@ export function GrantWizard({
           )}
 
           {phase && (
-            <div className="rounded-xl border border-[#cddaff] bg-[#f4f7ff] px-3.5 py-3">
+            <div className="rounded-lg border border-[#cddaff] bg-[#f4f7ff] px-3.5 py-3">
               <p className="flex items-center gap-2 text-[11.5px] font-semibold text-[#2a5ce6]">
                 <Clock3 className="size-3.5 animate-pulse" aria-hidden="true" />
                 {phase}
@@ -787,7 +787,7 @@ export function GrantWizard({
           )}
 
           {error && (
-            <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3">
+            <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-3">
               <p className="flex items-start gap-2 text-[11.5px] leading-5 text-rose-700">
                 <CircleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
                 {error}
@@ -808,7 +808,7 @@ export function GrantWizard({
           )}
 
           {!connected && (
-            <div className="flex items-center justify-between gap-2 rounded-xl border border-line px-3.5 py-3">
+            <div className="flex items-center justify-between gap-2 rounded-lg border border-line px-3.5 py-3">
               <p className="text-[11.5px] text-muted">Connect your wallet to sign this grant.</p>
               <Button size="sm" onClick={() => void connect()} loading={connecting}>
                 <Wallet className="size-3.5" aria-hidden="true" />
@@ -834,7 +834,7 @@ export function GrantWizard({
               : " The transaction is broadcast and waiting for confirmation."}
           </p>
 
-          <div className="mx-auto mt-5 max-w-[420px] rounded-xl border border-line bg-surface-3/60 p-4 text-left">
+          <div className="mx-auto mt-5 max-w-[420px] rounded-lg border border-line bg-surface-3/60 p-4 text-left">
             <div className="flex items-center justify-between">
               <span className="text-[11.5px] text-muted">Status</span>
               <StatusBadge status={result.status} />

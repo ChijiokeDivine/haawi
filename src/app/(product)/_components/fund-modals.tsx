@@ -281,7 +281,7 @@ export function CreateFundModal({
               autoFocus
             />
           </Field>
-          <div className="rounded-xl border border-line bg-surface-3/60 p-3.5">
+          <div className="rounded-lg border border-line bg-surface-3/60 p-3.5">
             <p className="flex items-start gap-2 text-[11px] leading-5 text-ink-soft">
               <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
               The fund is a contract, not an account. There is no owner, no pause switch, and
@@ -291,7 +291,7 @@ export function CreateFundModal({
         </div>
       ) : (
         <div className="space-y-4">
-          <div className="rounded-xl border border-line p-4">
+          <div className="rounded-lg border border-line p-4">
             <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#94a1b8]">
               New giving fund
             </p>
@@ -317,7 +317,7 @@ export function CreateFundModal({
           </div>
 
           {!contractsReady && (
-            <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3">
+            <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-3">
               <Sparkles className="mt-0.5 size-4 shrink-0 text-amber-600" aria-hidden="true" />
               <p className="text-[11px] leading-5 text-amber-800">
                 <span className="font-semibold">Factory not configured.</span> This environment
@@ -331,7 +331,7 @@ export function CreateFundModal({
           )}
 
           {!connected && (
-            <div className="flex items-center justify-between gap-2 rounded-xl border border-line px-3.5 py-3">
+            <div className="flex items-center justify-between gap-2 rounded-lg border border-line px-3.5 py-3">
               <p className="text-[11.5px] text-muted">Connect the advisor wallet to deploy.</p>
               <Button size="sm" onClick={() => void connect()}>
                 <Wallet className="size-3.5" aria-hidden="true" />
@@ -341,7 +341,7 @@ export function CreateFundModal({
           )}
 
           {connected && !correctChain && (
-            <div className="flex items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3">
+            <div className="flex items-center justify-between gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-3">
               <p className="text-[11.5px] text-rose-700">Switch to QDay Aevum first.</p>
               <Button
                 variant="secondary"
@@ -358,14 +358,14 @@ export function CreateFundModal({
           )}
 
           {phase && (
-            <p className="flex items-center gap-2 rounded-xl border border-[#cddaff] bg-[#f4f7ff] px-3.5 py-3 text-[11.5px] font-medium text-[#2a5ce6]">
+            <p className="flex items-center gap-2 rounded-lg border border-[#cddaff] bg-[#f4f7ff] px-3.5 py-3 text-[11.5px] font-medium text-[#2a5ce6]">
               <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
               {phase}
             </p>
           )}
 
           {error && (
-            <p className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-[11.5px] leading-5 text-rose-700">
+            <p className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-3 text-[11.5px] leading-5 text-rose-700">
               <CircleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
               {error}
             </p>
@@ -572,7 +572,7 @@ export function DepositModal({
       ) : (
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-xl border border-line bg-surface-3/60 p-3">
+            <div className="rounded-lg border border-line bg-surface-3/60 p-3">
               <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#94a1b8]">
                 Wallet
               </p>
@@ -581,7 +581,7 @@ export function DepositModal({
                 <span className="ml-1 text-[9.5px] font-medium text-muted">tUSD8</span>
               </p>
             </div>
-            <div className="rounded-xl border border-line bg-surface-3/60 p-3">
+            <div className="rounded-lg border border-line bg-surface-3/60 p-3">
               <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#94a1b8]">
                 Fund balance
               </p>
@@ -621,7 +621,7 @@ export function DepositModal({
             />
           </Field>
 
-          <div className="space-y-2 rounded-xl border border-line p-3.5">
+          <div className="space-y-2 rounded-lg border border-line p-3.5">
             <div className="flex items-center gap-2 text-[11.5px]">
               <span
                 className={cn(
@@ -657,7 +657,7 @@ export function DepositModal({
           </div>
 
           {walletBalance !== null && walletBalance === 0n && (
-            <p className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-[11px] leading-5 text-amber-800">
+            <p className="rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-3 text-[11px] leading-5 text-amber-800">
               Your wallet has no tUSD8. Claim test tokens from the{" "}
               <a
                 href="https://faucet.qday.info"
@@ -672,7 +672,7 @@ export function DepositModal({
           )}
 
           {!connected && (
-            <div className="flex items-center justify-between gap-2 rounded-xl border border-line px-3.5 py-3">
+            <div className="flex items-center justify-between gap-2 rounded-lg border border-line px-3.5 py-3">
               <p className="text-[11.5px] text-muted">Connect the advisor wallet to deposit.</p>
               <Button size="sm" onClick={() => void connect()}>
                 <Wallet className="size-3.5" aria-hidden="true" />
@@ -682,7 +682,7 @@ export function DepositModal({
           )}
 
           {error && (
-            <p className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-[11.5px] leading-5 text-rose-700">
+            <p className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-3 text-[11.5px] leading-5 text-rose-700">
               <CircleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
               {error}
             </p>
@@ -800,7 +800,7 @@ export function WithdrawModal({
       }
     >
       <div className="space-y-4">
-        <div className="rounded-xl border border-line bg-surface-3/60 p-3.5">
+        <div className="rounded-lg border border-line bg-surface-3/60 p-3.5">
           <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#94a1b8]">
             Available in this fund
           </p>
@@ -839,7 +839,7 @@ export function WithdrawModal({
           />
         </Field>
 
-        <div className="flex items-start gap-2 rounded-xl border border-line px-3.5 py-3">
+        <div className="flex items-start gap-2 rounded-lg border border-line px-3.5 py-3">
           <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
           <p className="text-[11px] leading-5 text-ink-soft">
             The contract checks that the caller is the advisor. Haawi cannot initiate or block
@@ -848,7 +848,7 @@ export function WithdrawModal({
         </div>
 
         {error && (
-          <p className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-[11.5px] leading-5 text-rose-700">
+          <p className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-3 text-[11.5px] leading-5 text-rose-700">
             <CircleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
             {error}
           </p>

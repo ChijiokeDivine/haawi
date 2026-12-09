@@ -180,7 +180,7 @@ export function OverviewPage() {
         </Card>
       )}
 
-      <div className="rounded-xl bg-[#0b1e3f] p-5 text-white sm:p-7">
+      <div className="rounded-lg bg-[#0b1e3f] p-5 text-white sm:p-7">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0 flex-1">
             <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/45">
@@ -232,7 +232,7 @@ export function OverviewPage() {
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-6 rounded-xl border border-white/10 px-4 py-3 lg:w-[300px]">
+          <div className="flex shrink-0 items-center gap-6 rounded-lg border border-white/10 px-4 py-3 lg:w-[300px]">
             <AllocationRing granted={Number(fund?.totalGranted ?? totalGranted)} deposited={deposited} />
             <div className="flex flex-1 items-center justify-around gap-4">
               <div>
@@ -275,7 +275,7 @@ export function OverviewPage() {
               <div className="space-y-3 p-4">
                 {Array.from({ length: 4 }).map((_, index) => (
                   <div key={index} className="flex items-center gap-3">
-                    <Skeleton className="size-9 rounded-[10px]" />
+                    <Skeleton className="size-9 rounded-[6px]" />
                     <div className="flex-1 space-y-2">
                       <Skeleton className="h-3 w-1/3" />
                       <Skeleton className="h-2.5 w-1/5" />

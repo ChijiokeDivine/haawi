@@ -55,10 +55,10 @@ const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
 };
 
 const BUTTON_SIZES: Record<ButtonSize, string> = {
-  sm: "h-8 gap-1.5 px-3 text-[12.5px] rounded-[9px]",
-  md: "h-10 gap-2 px-4 text-[13px] rounded-[10px]",
+  sm: "h-8 gap-1.5 px-3 text-[12.5px] rounded-[6px]",
+  md: "h-10 gap-2 px-4 text-[13px] rounded-[6px]",
   lg: "h-11 gap-2 px-5 text-[13.5px] rounded-[11px]",
-  icon: "size-10 rounded-[10px]",
+  icon: "size-10 rounded-[6px]",
   "icon-sm": "size-8 rounded-[8px]",
 };
 
@@ -245,7 +245,7 @@ export function Avatar({
 }) {
   const colors = avatarColor(seed ?? name);
   const sizes = {
-    sm: "size-8 text-[11px] rounded-[9px]",
+    sm: "size-8 text-[11px] rounded-[6px]",
     md: "size-10 text-[12px] rounded-[11px]",
     lg: "size-12 text-[14px] rounded-[13px]",
     xl: "size-16 text-[19px] rounded-[16px]",
@@ -416,7 +416,7 @@ export function Modal({
         aria-label={typeof title === "string" ? title : undefined}
         tabIndex={-1}
         className={cn(
-          "relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-[22px] border border-white/60 bg-white shadow-[0_30px_80px_-20px_rgba(6,18,43,0.5)] animate-sheet-in sm:rounded-[20px] sm:animate-scale-in",
+          "relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-[13px] border border-white/60 bg-white shadow-[0_30px_80px_-20px_rgba(6,18,43,0.5)] animate-sheet-in sm:rounded-[20px] sm:animate-scale-in",
           MODAL_SIZES[size]
         )}
       >
@@ -537,7 +537,7 @@ export function Drawer({
 /* -------------------------------------------------------------------------- */
 
 const CONTROL =
-  "w-full rounded-[10px] border border-line bg-white text-[13px] text-ink placeholder:text-[#9aa7bd] transition-colors focus:border-[#2a5ce6] focus:outline-none focus:ring-4 focus:ring-[#2a5ce6]/10 disabled:cursor-not-allowed disabled:bg-surface-2 disabled:text-muted";
+  "w-full rounded-[6px] border border-line bg-white text-[13px] text-ink placeholder:text-[#9aa7bd] transition-colors focus:border-[#2a5ce6] focus:outline-none focus:ring-4 focus:ring-[#2a5ce6]/10 disabled:cursor-not-allowed disabled:bg-surface-2 disabled:text-muted";
 
 export function Field({
   label,
@@ -743,7 +743,7 @@ export function Tabs<T extends string>({
       aria-label="View"
       className={cn(
         "scrollbar-none flex items-center gap-1 overflow-x-auto",
-        variant === "pills" && "rounded-xl border border-line bg-surface-3 p-1",
+        variant === "pills" && "rounded-lg border border-line bg-surface-3 p-1",
         variant === "underline" && "border-b border-line",
         className
       )}
@@ -761,7 +761,7 @@ export function Tabs<T extends string>({
               "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[12.5px] font-semibold transition-colors focus-ring",
               variant === "pills"
                 ? cn(
-                    "rounded-[9px] px-3 py-1.5",
+                    "rounded-[6px] px-3 py-1.5",
                     active
                       ? "bg-white text-ink shadow-[0_1px_2px_rgba(11,30,63,0.08)]"
                       : "text-muted hover:text-ink-soft"

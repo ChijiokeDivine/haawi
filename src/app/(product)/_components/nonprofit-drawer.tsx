@@ -150,7 +150,7 @@ export function NonprofitDrawer({
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-xl border border-line bg-surface-3/60 p-3"
+                className="rounded-lg border border-line bg-surface-3/60 p-3"
               >
                 <stat.icon className="size-3.5 text-[#2a5ce6]" aria-hidden="true" />
                 <p className="mt-1.5 tabular text-[15px] font-semibold text-ink">
@@ -164,7 +164,7 @@ export function NonprofitDrawer({
           </div>
 
           {share > 0 && (
-            <div className="rounded-xl border border-line p-3.5">
+            <div className="rounded-lg border border-line p-3.5">
               <div className="flex items-center justify-between text-[11px]">
                 <span className="text-muted">Your fund&apos;s share of confirmed grants</span>
                 <span className="tabular font-semibold text-ink">
@@ -180,7 +180,7 @@ export function NonprofitDrawer({
             </div>
           )}
 
-          <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3">
+          <div className="flex items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-3">
             <ShieldAlert
               className="mt-0.5 size-4 shrink-0 text-amber-600"
               aria-hidden="true"
@@ -192,7 +192,7 @@ export function NonprofitDrawer({
             </p>
           </div>
 
-          <div className="rounded-xl border border-line px-4">
+          <div className="rounded-lg border border-line px-4">
             <KeyValueRow label="Payout" mono>
               <AddressChip address={nonprofit.payout} explorerUrl={nonprofit.explorerUrl} />
             </KeyValueRow>
@@ -240,7 +240,7 @@ export function NonprofitDrawer({
                 description="Be the first fund to support this cause. Every grant is signed by the advisor."
               />
             ) : (
-              <div className="mt-3 divide-y divide-line rounded-xl border border-line">
+              <div className="mt-3 divide-y divide-line rounded-lg border border-line">
                 {grants.slice(0, 8).map((grant) => (
                   <Link
                     key={grant.id}

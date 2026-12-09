@@ -84,7 +84,7 @@ export function HelpModal({
                 href={resource.href}
                 target={external ? "_blank" : undefined}
                 rel={external ? "noreferrer" : undefined}
-                className="group flex items-start gap-3 rounded-xl border border-line p-3.5 transition-colors hover:border-[#cfd8ea] hover:bg-surface-3"
+                className="group flex items-start gap-3 rounded-lg border border-line p-3.5 transition-colors hover:border-[#cfd8ea] hover:bg-surface-3"
               >
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#eef2ff] text-[#2a5ce6]">
                   <resource.icon className="size-4" aria-hidden="true" />
@@ -110,7 +110,7 @@ export function HelpModal({
           <h3 className="text-[11px] font-bold  tracking-[0.12em] text-[#94a1b8]">
             Common questions
           </h3>
-          <div className="mt-2 divide-y divide-line rounded-xl border border-line">
+          <div className="mt-2 divide-y divide-line rounded-lg border border-line">
             {QUESTIONS.map((item) => (
               <details key={item.question} className="group px-4 py-3">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[12.5px] font-semibold text-ink marker:hidden">

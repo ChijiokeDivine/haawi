@@ -89,7 +89,7 @@ function FundSwitcher({ onNavigate }: { onNavigate?: () => void }) {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="flex w-full items-center gap-2.5 rounded-xl border border-line bg-white px-2.5 py-2 text-left shadow-[0_1px_2px_rgba(11,30,63,0.05)] transition-colors hover:border-[#cfd8ea] hover:bg-surface-3 focus-ring"
+        className="flex w-full items-center gap-2.5 rounded-lg border border-line bg-white px-2.5 py-2 text-left shadow-[0_1px_2px_rgba(11,30,63,0.05)] transition-colors hover:border-[#cfd8ea] hover:bg-surface-3 focus-ring"
       >
         <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#eef2ff] text-[#2a5ce6]">
           <Landmark className="size-4" aria-hidden="true" />
@@ -114,7 +114,7 @@ function FundSwitcher({ onNavigate }: { onNavigate?: () => void }) {
       {open && (
         <div
           role="menu"
-          className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 overflow-hidden rounded-xl border border-line bg-white p-1.5 shadow-[0_18px_40px_-16px_rgba(11,30,63,0.35)] animate-scale-in"
+          className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 overflow-hidden rounded-lg border border-line bg-white p-1.5 shadow-[0_18px_40px_-16px_rgba(11,30,63,0.35)] animate-scale-in"
         >
           <p className="px-2 py-1.5 text-[9.5px] font-bold uppercase tracking-[0.13em] text-[#94a1b8]">
             Your funds
@@ -258,7 +258,7 @@ export function Sidebar({
               href={item.href}
               target={item.external ? "_blank" : undefined}
               rel={item.external ? "noreferrer" : undefined}
-              className="group flex items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[12.5px] font-medium text-[#5c6b85] transition-colors hover:bg-surface-3 hover:text-ink"
+              className="group flex items-center gap-2.5 rounded-[6px] px-2.5 py-2 text-[12.5px] font-medium text-[#5c6b85] transition-colors hover:bg-surface-3 hover:text-ink"
             >
               <item.icon className="size-[16px] shrink-0 text-[#8b99b0]" aria-hidden="true" />
               {item.label}
@@ -294,7 +294,7 @@ export function Sidebar({
         </div>
 
         {connected && address && (
-          <div className="flex items-center gap-2 rounded-xl border border-line px-2.5 py-2">
+          <div className="flex items-center gap-2 rounded-lg border border-line px-2.5 py-2">
             <WalletIdenticon address={address} size={24} />
             <span className="min-w-0 flex-1">
               <span className="block truncate font-mono text-[10.5px] font-medium text-ink">
