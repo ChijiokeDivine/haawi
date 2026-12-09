@@ -45,7 +45,7 @@ const QUESTIONS = [
   {
     question: "Who approves a grant?",
     answer:
-      "You do. Every grant is signed and submitted from your wallet, which pays the network gas. Haawi cannot change the destination, amount, or memo.",
+      "You do. Every grant is signed in your wallet. If a relayer is configured it submits the signed grant and pays the gas; otherwise your wallet submits it. Haawi cannot change the destination, amount, or memo.",
   },
   {
     question: "Is the nonprofit list verified?",

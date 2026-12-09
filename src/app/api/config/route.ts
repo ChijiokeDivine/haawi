@@ -1,5 +1,5 @@
 import { connection } from "next/server";
-import { chain } from "@/lib/chain";
+import { chain, getRelayer } from "@/lib/chain";
 import { env } from "@/lib/env";
 import { json } from "@/lib/http";
 
@@ -28,6 +28,7 @@ export async function GET() {
       symbol: "tUSD8",
       decimals: 6,
     },
+    relayer: Boolean(getRelayer()),
     endpoints: {
       nonprofits: "/api/nonprofits",
       funds: "/api/funds",

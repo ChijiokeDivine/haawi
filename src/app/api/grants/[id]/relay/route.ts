@@ -13,6 +13,8 @@ import { prisma } from "@/lib/prisma";
 import { relaySchema } from "@/lib/schemas";
 import { grantDto } from "@/lib/serialize";
 
+export const maxDuration = 60;
+
 export async function POST(
   request: Request,
   { params }: { params: Promise<{ id: string }> }

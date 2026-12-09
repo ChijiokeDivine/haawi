@@ -113,6 +113,7 @@ export interface AppConfigDto {
     fundFactory: string | null;
   };
   tusd8: { address: string; symbol: string; decimals: number };
+  relayer: boolean;
   endpoints: Record<string, string>;
 }
 

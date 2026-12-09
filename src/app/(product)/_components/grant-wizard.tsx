@@ -28,6 +28,7 @@ import type {
 import { cn, formatToken, shortAddress } from "../_lib/format";
 import { useApi } from "../_lib/hooks";
 import { useFund } from "./fund-provider";
+import { useApp } from "./app-provider";
 import { useToast } from "./toast-provider";
 import { useWallet } from "./wallet-provider";
 import { StatusBadge } from "./shared";
@@ -82,6 +83,8 @@ export function GrantWizard({
   onCreated: (grant: GrantDto) => void;
 }) {
   const { funds, selectedAddress } = useFund();
+  const { config } = useApp();
+  const relayEnabled = config?.relayer ?? false;
   const {
     connected,
     correctChain,
@@ -236,6 +239,17 @@ export function GrantWizard({
       setPhase("Waiting for your wallet signature…");
       const signed = await signGrantData(created.typedData);
       setSignature(signed);
+
+      if (relayEnabled) {
+        setPhase("Submitting the signed grant…");
+        try {
+          const relayed = await api.relayGrant(created.grant.id, signed);
+          finish(relayed);
+          return;
+        } catch {
+          // Relayer unavailable; fall back to submitting from the wallet.
+        }
+      }
 
       setPhase("Submitting the signed grant from your wallet…");
       const hash = await submitGrantDirect({
@@ -724,7 +738,7 @@ export function GrantWizard({
               <div className="flex items-center justify-between py-2">
                 <span className="text-muted">Gas</span>
                 <span className="text-right font-medium text-ink">
-                  Paid by your wallet
+                  {relayEnabled ? "Paid by the relayer" : "Paid by your wallet"}
                 </span>
               </div>
             </div>
