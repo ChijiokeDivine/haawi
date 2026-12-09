@@ -342,6 +342,20 @@ async function indexFund(address: Address, latest: bigint): Promise<number> {
 }
 
 let running = false;
+let lastRunAt = 0;
+
+/**
+ * Best-effort sync used by read routes so dashboard polling picks up on-chain
+ * events without waiting for the daily cron. Throttled per instance.
+ */
+export async function syncIndex(maxAgeMs = 8_000) {
+  if (Date.now() - lastRunAt < maxAgeMs) {
+    return { skipped: true, processed: 0, latest: null };
+  }
+
+  lastRunAt = Date.now();
+  return indexOnce();
+}
 
 export async function indexOnce() {
   if (running) {

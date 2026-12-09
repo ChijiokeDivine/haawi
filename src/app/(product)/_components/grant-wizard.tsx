@@ -237,21 +237,30 @@ export function GrantWizard({
       const signed = await signGrantData(created.typedData);
       setSignature(signed);
 
-      setPhase("Submitting the signed grant…");
+      setPhase("Submitting the signed grant from your wallet…");
+      const hash = await submitGrantDirect({
+        fund: fund.address as `0x${string}`,
+        nonprofit: nonprofit.address as `0x${string}`,
+        amountRaw: BigInt(created.grant.amount),
+        grantId: created.typedData.message.grantId as `0x${string}`,
+        memoHash: created.typedData.message.memoHash as `0x${string}`,
+        deadline: BigInt(created.typedData.message.deadline),
+        signature: signed as `0x${string}`,
+      });
+
+      setPhase("Waiting for the transaction to confirm…");
       try {
-        const relayed = await api.relayGrant(created.grant.id, signed);
-        finish(relayed);
-      } catch (relayError) {
-        const message =
-          relayError instanceof Error ? relayError.message : "The relayer rejected the grant.";
-        setNeedsDirect(true);
-        setPhase(null);
-        setError(
-          `${message} Your signature is ready — you can submit it directly from your wallet instead.`
-        );
+        await waitForTx(hash);
+      } catch {
+        // The API and indexer will reconcile a slow receipt.
       }
+
+      setPhase("Recording the transaction…");
+      const recorded = await api.submitGrant(created.grant.id, hash);
+      finish(recorded);
     } catch (caught) {
       setPhase(null);
+      setNeedsDirect(true);
       setError(
         caught instanceof ApiError || caught instanceof Error
           ? caught.message
@@ -715,7 +724,7 @@ export function GrantWizard({
               <div className="flex items-center justify-between py-2">
                 <span className="text-muted">Gas</span>
                 <span className="text-right font-medium text-ink">
-                  Paid by the relayer, or by your wallet
+                  Paid by your wallet
                 </span>
               </div>
             </div>
@@ -726,7 +735,7 @@ export function GrantWizard({
             <p className="text-[11px] leading-5 text-[#33436a]">
               Signing is free and off-chain. The signature is bound to this fund, nonprofit,
               amount, memo hash, nonce, and a 15-minute deadline, so it cannot be replayed or
-              changed by a relayer.
+              changed after signing.
             </p>
           </div>
 

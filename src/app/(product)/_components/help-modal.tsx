@@ -45,17 +45,12 @@ const QUESTIONS = [
   {
     question: "Who approves a grant?",
     answer:
-      "You do. Every grant is signed in your wallet. Haawi can relay the signature so you do not need gas, but it cannot change the destination, amount, or memo.",
+      "You do. Every grant is signed and submitted from your wallet, which pays the network gas. Haawi cannot change the destination, amount, or memo.",
   },
   {
     question: "Is the nonprofit list verified?",
     answer:
       "No. The registry is permissionless, so anyone can register a nonprofit and unverified or duplicate entries can appear. Verify a cause before granting.",
-  },
-  {
-    question: "What is a relayer?",
-    answer:
-      "An optional service that submits your already-signed grant and pays the gas. If the relayer is unavailable or censors a grant, you can submit the same signature directly from your wallet.",
   },
   {
     question: "What is still missing?",

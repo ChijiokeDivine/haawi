@@ -58,7 +58,7 @@ export function GrantDrawer({
         },
         {
           label: "Signed & submitted",
-          detail: grant.txHash ? "Transaction broadcast" : "Waiting for a relayer or direct submission",
+          detail: grant.txHash ? "Transaction broadcast" : "Waiting for your wallet submission",
           done: Boolean(grant.txHash),
         },
         {

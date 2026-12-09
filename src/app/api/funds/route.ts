@@ -2,13 +2,18 @@ import type { Prisma } from "@/generated/prisma/client";
 import { connection } from "next/server";
 import { AppError } from "@/lib/errors";
 import { handleError, json } from "@/lib/http";
+import { syncIndex } from "@/lib/indexer";
 import { prisma } from "@/lib/prisma";
 import { limitParam } from "@/lib/schemas";
 import { fundDto } from "@/lib/serialize";
 
+export const maxDuration = 60;
+
 export async function GET(request: Request) {
   await connection();
   try {
+    await syncIndex().catch(() => undefined);
+
     const url = new URL(request.url);
     const advisor = url.searchParams.get("advisor");
 
