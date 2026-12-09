@@ -1,0 +1,11 @@
+{
+  "network": "aevum",
+  "chainId": 44005,
+  "deployer": "0x73d9B147F2A956Dc24b4f4B6e087Da3cd44E5A0e",
+  "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "registry": "0xc50E95b8b6a5DBE0d1aBf46571B36A4F5ba7456F",
+  "fundFactory": "0x1397ba228793962a71eB0E507d38B5a3ce7C97fA",
+  "registryBlock": 5265693,
+  "fundFactoryBlock": 5265698,
+  "deployedAt": "2026-12-09T08:01:37.913Z"
+}
