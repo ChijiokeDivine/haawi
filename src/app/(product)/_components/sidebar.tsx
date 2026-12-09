@@ -180,7 +180,7 @@ function NavItem({
         "group relative flex items-center gap-2.5 rounded-sm px-2.5 py-2 text-[12.5px] font-medium transition-colors",
         active
           ? "bg-[#eef2ff] font-semibold text-[#1f4ed1]"
-          : "text-[#000000] hover:bg-surface-3 hover:text-ink"
+          : "text-[#5c6b85] hover:bg-surface-3 hover:text-ink"
       )}
     >
       {active && (

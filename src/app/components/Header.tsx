@@ -101,7 +101,7 @@ export function Header() {
                   key={section.key}
                   href={section.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-[22px] font-medium text-[#0B1E3F]"
+                  className="text-[16px] font-medium text-[#0B1E3F]"
                 >
                   {section.label}
                 </a>

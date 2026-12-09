@@ -180,7 +180,7 @@ export function OverviewPage() {
         </Card>
       )}
 
-      <div className="rounded-2xl bg-[#0b1e3f] p-5 text-white sm:p-7">
+      <div className="rounded-xl bg-[#0b1e3f] p-5 text-white sm:p-7">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0 flex-1">
             <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/45">

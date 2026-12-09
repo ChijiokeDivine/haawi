@@ -113,19 +113,17 @@ export default function Home() {
     <div className={`min-h-screen bg-white ${mounted ? "ready" : ""}`}>
       {/* Header + Hero shared background wrapper */}
       <div className="relative overflow-hidden">
-        {/* Shared background video */}
-        <video
-          src="/9056440-hd_1280_720_50fps.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          className="absolute inset-0 h-full w-full object-cover"
-          poster="/9056440-hd_1280_720_50fps.webp"
+        {/* Shared background image */}
+        <Image
+          src="/hero-bgg.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
         />
         {/* Overlay */}
-        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-black/20" />
 
         <Header />
 
