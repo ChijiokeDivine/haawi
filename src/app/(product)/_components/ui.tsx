@@ -321,7 +321,12 @@ export function InfoTip({ label }: { label: ReactNode }) {
 
 function useDialog(open: boolean, onClose: () => void) {
   const panelRef = useRef<HTMLDivElement | null>(null);
+  const onCloseRef = useRef(onClose);
   useLockBody(open);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
 
   useEffect(() => {
     if (!open) return;
@@ -338,7 +343,7 @@ function useDialog(open: boolean, onClose: () => void) {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
       if (event.key !== "Tab") return;
@@ -367,7 +372,11 @@ function useDialog(open: boolean, onClose: () => void) {
       document.removeEventListener("keydown", onKeyDown);
       previous?.focus?.();
     };
-  }, [open, onClose]);
+    // Intentionally keyed only on `open`: callers pass a fresh `onClose`
+    // closure on every render, and re-running this effect steals focus from
+    // the focused input mid-typing.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   return panelRef;
 }
