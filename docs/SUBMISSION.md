@@ -13,9 +13,9 @@ Deadline: **11 Dec 2026, 16:00 HKT (08:00 UTC)**.
 - [x] REST API + OpenAPI document + CORS
 - [x] End-to-end demo script (`pnpm demo`)
 - [x] Contract tests (10 passing) and `pnpm build` / `pnpm lint`
-- [ ] Live Aevum deployment (blocked on testnet tQDAY)
+- [x] Live Aevum deployment
 - [ ] Demo video (script in `docs/DEMO.md`)
-- [ ] Repository pushed to a public remote
+- [x] Repository pushed to a public remote
 
 ## Live deployment
 
