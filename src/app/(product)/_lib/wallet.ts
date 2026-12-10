@@ -225,7 +225,7 @@ export async function sendGrantBySig(
     to: input.fund,
     data,
     value: "0",
-    gas: "0x4e200", // 320k ceiling; avoids a slow estimate before the popup
+    gas: "0x7a120", // 500k ceiling; avoids a slow estimate before the popup
   });
 }
 

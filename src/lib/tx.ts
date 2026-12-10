@@ -10,12 +10,14 @@ import { env } from "./env";
  * unused gas is refunded, so a generous value costs nothing extra.
  */
 export const GAS_LIMITS = {
-  approve: 100_000n,
-  deposit: 180_000n,
-  withdraw: 130_000n,
-  createFund: 900_000n,
-  grantBySig: 320_000n,
-  registerNonprofit: 600_000n,
+  approve: 120_000n,
+  deposit: 250_000n,
+  withdraw: 200_000n,
+  // Creating a fund deploys a full GivingFund contract; measured on Aevum at
+  // ~1.40M gas, so keep comfortable headroom.
+  createFund: 2_000_000n,
+  grantBySig: 500_000n,
+  registerNonprofit: 1_000_000n,
 } as const;
 
 export interface TxOverrides {
