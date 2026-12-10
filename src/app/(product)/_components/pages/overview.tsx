@@ -193,7 +193,7 @@ export function OverviewPage() {
 
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/45">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/70 font-heading">
               Available to give
             </p>
 

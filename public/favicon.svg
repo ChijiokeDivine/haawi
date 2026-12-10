@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Haawi">
-  <rect width="64" height="64" rx="14" fill="#2A5CE6"/>
-  <path d="M20 16v32M44 16v32M20 32h24" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <rect width="64" height="64" rx="14" fill="#000000"/>
+  <path d="M317 1432Q293 997 281 569L670 580Q676 1012 676 1448L901 1446Q872 1090 849.0 732.0Q826 374 813 16H657L666 418H276Q270 218 270 20L115 18Q115 376 112.0 728.5Q109 1081 102 1436Z" transform="translate(21.4937 47.3352) scale(0.020950 -0.020950)" fill="#ffffff"/>
 </svg>

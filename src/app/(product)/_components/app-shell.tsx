@@ -141,7 +141,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   });
                 }}
                 aria-label={hideBalances ? "Show balances" : "Hide balances"}
-                className="hidden size-9 items-center justify-center rounded-full border border-line bg-white text-[#5c6b85] transition-colors hover:bg-surface-3 hover:text-ink focus-ring sm:flex"
+                className="hidden size-9 items-center justify-center rounded-full  bg-white text-[#5c6b85] transition-colors hover:bg-surface-3 hover:text-ink focus-ring sm:flex"
               >
                 {hideBalances ? (
                   <EyeOff className="size-4" aria-hidden="true" />

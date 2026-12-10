@@ -157,7 +157,7 @@ export function WalletButton({ className }: { className?: string }) {
         >
           <div className="border-b border-line px-4 py-3.5">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#94a1b8]">
+              <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#94a1b8] font-heading">
                 Connected wallet
               </span>
               <span
