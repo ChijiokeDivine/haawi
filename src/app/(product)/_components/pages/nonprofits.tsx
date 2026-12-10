@@ -171,7 +171,7 @@ export function NonprofitsPage() {
                 {stat.value}
               </p>
             </div>
-            <span className="flex size-8 items-center justify-center rounded-lg bg-[#eef2ff] text-[#2a5ce6]">
+            <span className="flex size-8 items-center justify-center rounded-md bg-[#eef2ff] text-[#2a5ce6]">
               <stat.icon className="size-4" aria-hidden="true" />
             </span>
           </Card>

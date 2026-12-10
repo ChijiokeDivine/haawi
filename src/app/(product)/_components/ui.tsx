@@ -247,7 +247,7 @@ export function Avatar({
   const sizes = {
     sm: "size-8 text-[11px] rounded-[6px]",
     md: "size-10 text-[12px] rounded-[11px]",
-    lg: "size-12 text-[14px] rounded-[13px]",
+    lg: "size-12 text-[14px] rounded-[6px]",
     xl: "size-16 text-[19px] rounded-[16px]",
   };
   return (

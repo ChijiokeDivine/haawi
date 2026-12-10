@@ -418,7 +418,7 @@ export function GrantsPage() {
                           target="_blank"
                           rel="noreferrer"
                           onClick={(event) => event.stopPropagation()}
-                          className="rounded p-1 text-[#94a1b8] hover:bg-white hover:text-[#2a5ce6]"
+                          className="rounded-md p-1 text-[#94a1b8] hover:bg-white hover:text-[#2a5ce6]"
                           aria-label="View transaction"
                         >
                           <ExternalLink className="size-3" aria-hidden="true" />
