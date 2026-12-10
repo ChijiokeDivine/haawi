@@ -42,6 +42,7 @@ export const aevum = defineChain({
 export const readClient = createPublicClient({
   chain: aevum,
   transport: http(RPC_URL),
+  pollingInterval: 1_000,
 });
 
 type RequestArguments = { method: string; params?: unknown[] | object };
@@ -184,6 +185,10 @@ export async function sendTransaction(
         to: tx.to,
         data: tx.data,
         value: tx.value && tx.value !== "0" ? `0x${BigInt(tx.value).toString(16)}` : "0x0",
+        // Passing these explicitly stops the wallet from making slow
+        // estimate-gas / fee RPC calls before showing its confirmation.
+        ...(tx.gas ? { gas: tx.gas } : {}),
+        ...(tx.gasPrice ? { gasPrice: tx.gasPrice } : {}),
       },
     ],
   })) as Hex;
@@ -216,7 +221,12 @@ export async function sendGrantBySig(
       s,
     ],
   });
-  return sendTransaction(account, { to: input.fund, data, value: "0" });
+  return sendTransaction(account, {
+    to: input.fund,
+    data,
+    value: "0",
+    gas: "0x4e200", // 320k ceiling; avoids a slow estimate before the popup
+  });
 }
 
 export async function waitForTx(hash: Hex) {

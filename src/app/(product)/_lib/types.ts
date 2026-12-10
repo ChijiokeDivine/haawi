@@ -154,6 +154,10 @@ export interface TxPayload {
   to: string;
   data: string;
   value: string;
+  /** Pre-computed gas ceiling (hex), so the wallet opens without estimating. */
+  gas?: string;
+  /** Pre-set legacy gas price (hex), so the wallet skips fee lookups. */
+  gasPrice?: string;
 }
 
 export interface FundIntentResponse {

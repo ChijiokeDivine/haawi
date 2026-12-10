@@ -109,6 +109,8 @@ export async function POST(
         ],
         type: "legacy",
         gasPrice: BigInt(env.QDAY_GAS_PRICE_WEI),
+        // Skip the relayer's estimate-gas round trip to the testnet RPC.
+        gas: 320_000n,
       });
     } catch (error) {
       const messageText = error instanceof Error ? error.message : String(error);

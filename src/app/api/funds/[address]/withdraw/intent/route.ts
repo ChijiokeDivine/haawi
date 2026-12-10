@@ -5,6 +5,7 @@ import { chain, publicClient } from "@/lib/chain";
 import { AppError } from "@/lib/errors";
 import { handleError, json, readJson } from "@/lib/http";
 import { depositIntentSchema } from "@/lib/schemas";
+import { GAS_LIMITS, txOverrides } from "@/lib/tx";
 
 export async function POST(
   request: Request,
@@ -53,7 +54,7 @@ export async function POST(
       from: body.from,
       amount: body.amount,
       amountRaw: amount.toString(),
-      tx: { to: fund, data, value: "0" },
+      tx: { to: fund, data, value: "0", ...txOverrides(GAS_LIMITS.withdraw) },
     });
   } catch (error) {
     return handleError(error);

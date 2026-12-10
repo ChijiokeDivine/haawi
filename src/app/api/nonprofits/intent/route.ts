@@ -6,6 +6,7 @@ import { AppError } from "@/lib/errors";
 import { handleError, json, readJson } from "@/lib/http";
 import { encodeMetadata, normalizeMetadata } from "@/lib/metadata";
 import { nonprofitIntentSchema } from "@/lib/schemas";
+import { GAS_LIMITS, txOverrides } from "@/lib/tx";
 
 export async function POST(request: Request) {
   try {
@@ -35,7 +36,12 @@ export async function POST(request: Request) {
     return json({
       chainId: chain.id,
       from: body.admin,
-      tx: { to: registry, data, value: "0" },
+      tx: {
+        to: registry,
+        data,
+        value: "0",
+        ...txOverrides(GAS_LIMITS.registerNonprofit),
+      },
       metadata,
       metadataHash,
       metadataUri,

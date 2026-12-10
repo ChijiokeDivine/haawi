@@ -6,6 +6,7 @@ import { env } from "@/lib/env";
 import { AppError } from "@/lib/errors";
 import { handleError, json, readJson } from "@/lib/http";
 import { depositIntentSchema } from "@/lib/schemas";
+import { GAS_LIMITS, txOverrides } from "@/lib/tx";
 
 export async function POST(
   request: Request,
@@ -53,12 +54,14 @@ export async function POST(
           to: env.QDAY_TUSD8_ADDRESS,
           data: approveData,
           value: "0",
+          ...txOverrides(GAS_LIMITS.approve),
         },
         {
           label: "deposit",
           to: fund,
           data: depositData,
           value: "0",
+          ...txOverrides(GAS_LIMITS.deposit),
         },
       ],
     });
