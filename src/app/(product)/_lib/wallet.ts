@@ -45,6 +45,35 @@ export const readClient = createPublicClient({
   pollingInterval: 1_000,
 });
 
+/**
+ * RPC endpoint we register in the user's wallet.
+ *
+ * The public Aevum endpoint intermittently stalls on `eth_getTransactionCount`,
+ * which every wallet calls before showing a confirmation. `/api/rpc` proxies
+ * the chain but answers the chain id locally and the nonce from a fast index,
+ * so confirmation windows open immediately.
+ *
+ * Wallets reject plain-http endpoints unless they are local, so fall back to
+ * the public RPC when the app is served over http from a remote host.
+ */
+export function walletRpcUrl(): string {
+  if (typeof window === "undefined") return RPC_URL;
+  const { protocol, hostname, origin } = window.location;
+  const isLocal =
+    hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1";
+  return protocol === "https:" || isLocal ? `${origin}/api/rpc` : RPC_URL;
+}
+
+function aevumChainParams() {
+  return {
+    chainId: CHAIN_ID_HEX,
+    chainName: NETWORK_NAME,
+    nativeCurrency: { name: NATIVE_SYMBOL, symbol: NATIVE_SYMBOL, decimals: 18 },
+    rpcUrls: [walletRpcUrl()],
+    blockExplorerUrls: [EXPLORER_URL],
+  };
+}
+
 type RequestArguments = { method: string; params?: unknown[] | object };
 
 export interface Eip1193Provider {
@@ -115,16 +144,44 @@ export async function addAevumChain(): Promise<void> {
   if (!provider) throw new Error("No browser wallet detected.");
   await provider.request({
     method: "wallet_addEthereumChain",
-    params: [
-      {
-        chainId: CHAIN_ID_HEX,
-        chainName: NETWORK_NAME,
-        nativeCurrency: { name: NATIVE_SYMBOL, symbol: NATIVE_SYMBOL, decimals: 18 },
-        rpcUrls: [RPC_URL],
-        blockExplorerUrls: [EXPLORER_URL],
-      },
-    ],
+    params: [aevumChainParams()],
   });
+}
+
+/**
+ * Makes the wallet use the fast RPC proxy.
+ *
+ * MetaMask treats `wallet_addEthereumChain` for an already-known chain as an
+ * update: it resolves silently when the RPC already matches, and asks once
+ * when it differs. Calling this when the wallet is connected moves that
+ * one-time prompt out of the deploy/sign step.
+ */
+export async function ensureFastRpc(): Promise<boolean> {
+  if (!fastRpcPromise) {
+    fastRpcPromise = runEnsureFastRpc().finally(() => {
+      fastRpcPromise = null;
+    });
+  }
+  return fastRpcPromise;
+}
+
+let fastRpcPromise: Promise<boolean> | null = null;
+
+async function runEnsureFastRpc(): Promise<boolean> {
+  const provider = getProvider();
+  if (!provider) return false;
+  if (walletRpcUrl() === RPC_URL) return false;
+  try {
+    if ((await readChainId()) !== CHAIN_ID) return false;
+    await provider.request({
+      method: "wallet_addEthereumChain",
+      params: [aevumChainParams()],
+    });
+    return true;
+  } catch {
+    // Declined or unsupported; the chain still works on its existing RPC.
+    return false;
+  }
 }
 
 export async function switchToAevum(): Promise<void> {

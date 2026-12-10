@@ -13,6 +13,7 @@ import type { GrantTypedData, TxPayload } from "../_lib/types";
 import {
   CHAIN_ID,
   chainIdFromHex,
+  ensureFastRpc,
   getProvider,
   readAccounts,
   readChainId,
@@ -52,6 +53,7 @@ interface WalletContextValue {
 const WalletContext = createContext<WalletContextValue | null>(null);
 
 const DISCONNECT_KEY = "haawi:wallet-disconnected";
+const FAST_RPC_KEY = "haawi:fast-rpc";
 
 export function WalletProvider({ children }: { children: React.ReactNode }) {
   const [address, setAddress] = useState<Address | null>(null);
@@ -75,7 +77,19 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
         if (alive) setChainId(currentChain);
         if (previouslyDisconnected) return;
         const accounts = await readAccounts();
-        if (alive && accounts.length > 0) setAddress(accounts[0]);
+        if (alive && accounts.length > 0) {
+          setAddress(accounts[0]);
+          // Already-connected wallets never call connect(), so nudge them onto
+          // the fast RPC here. Silent once the wallet has been updated.
+          if (
+            window.localStorage.getItem(FAST_RPC_KEY) !== "1" &&
+            currentChain === CHAIN_ID
+          ) {
+            void ensureFastRpc().then((updated) => {
+              if (updated) window.localStorage.setItem(FAST_RPC_KEY, "1");
+            });
+          }
+        }
       } catch {
         // A locked wallet can reject reads; treat it as disconnected.
       }
@@ -114,11 +128,22 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     try {
       const accounts = await requestAccounts();
       if (accounts.length === 0) throw new Error("No account was returned.");
+      const before = await readChainId();
       await switchToAevum();
       const currentChain = await readChainId();
       setAddress(accounts[0]);
       setChainId(currentChain ?? CHAIN_ID);
       window.localStorage.removeItem(DISCONNECT_KEY);
+      if (before === CHAIN_ID) {
+        // Network already existed; point it at the fast RPC. Not awaited so an
+        // unanswered wallet prompt can never stall the connect button.
+        void ensureFastRpc().then((updated) => {
+          if (updated) window.localStorage.setItem(FAST_RPC_KEY, "1");
+        });
+      } else {
+        // switchToAevum adds the network with the fast RPC already.
+        window.localStorage.setItem(FAST_RPC_KEY, "1");
+      }
       return true;
     } catch (caught) {
       setError(walletErrorMessage(caught));
@@ -138,6 +163,8 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     setError(null);
     try {
       await switchToAevum();
+      const updated = await ensureFastRpc();
+      if (updated) window.localStorage.setItem(FAST_RPC_KEY, "1");
       const currentChain = await readChainId();
       setChainId(currentChain);
       return currentChain === CHAIN_ID;

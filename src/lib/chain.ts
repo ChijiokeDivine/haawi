@@ -54,6 +54,62 @@ export function getRelayer() {
   return { account, wallet };
 }
 
+/**
+ * The public RPC intermittently stalls on `eth_getTransactionCount`. The
+ * explorer's JSON-RPC bridge answers it in about a second, so ask there first
+ * and only fall back to the node.
+ */
+export async function pendingNonce(address: Address): Promise<number | null> {
+  const explorer = env.QDAY_EXPLORER_URL;
+  if (explorer) {
+    try {
+      const response = await fetch(`${explorer}/api/eth-rpc`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 1,
+          method: "eth_getTransactionCount",
+          params: [address, "pending"],
+        }),
+        cache: "no-store",
+        signal: AbortSignal.timeout(5_000),
+      });
+      if (response.ok) {
+        const data = (await response.json()) as { result?: unknown };
+        const parsed =
+          typeof data.result === "string"
+            ? Number.parseInt(data.result, 16)
+            : Number.NaN;
+        if (Number.isInteger(parsed) && parsed >= 0) return parsed;
+      }
+    } catch {
+      // Fall through to the node.
+    }
+  }
+
+  try {
+    return await publicClient.getTransactionCount({
+      address,
+      blockTag: "pending",
+    });
+  } catch {
+    return null;
+  }
+}
+
+let relayQueue: Promise<unknown> = Promise.resolve();
+
+/** Serializes relayer submissions so two grants never reuse a nonce. */
+export function withRelayLock<T>(task: () => Promise<T>): Promise<T> {
+  const run = relayQueue.then(task, task);
+  relayQueue = run.then(
+    () => undefined,
+    () => undefined
+  );
+  return run;
+}
+
 export function explorerTx(hash: string): string | null {
   return env.QDAY_EXPLORER_URL ? `${env.QDAY_EXPLORER_URL}/tx/${hash}` : null;
 }

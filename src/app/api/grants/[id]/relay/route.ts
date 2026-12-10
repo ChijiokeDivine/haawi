@@ -1,6 +1,6 @@
 import { GrantStatus } from "@/generated/prisma/client";
 import { fundAbi } from "@/lib/abis";
-import { getRelayer, publicClient } from "@/lib/chain";
+import { getRelayer, pendingNonce, publicClient, withRelayLock } from "@/lib/chain";
 import { env } from "@/lib/env";
 import { AppError } from "@/lib/errors";
 import {
@@ -93,24 +93,30 @@ export async function POST(
 
     let hash: `0x${string}`;
     try {
-      hash = await relayer.wallet.writeContract({
-        address: message.fund,
-        abi: fundAbi,
-        functionName: "grantBySig",
-        args: [
-          message.nonprofit,
-          message.amount,
-          message.grantId,
-          message.memoHash,
-          message.deadline,
-          v,
-          r,
-          s,
-        ],
-        type: "legacy",
-        gasPrice: BigInt(env.QDAY_GAS_PRICE_WEI),
-        // Skip the relayer's estimate-gas round trip to the testnet RPC.
-        gas: 500_000n,
+      hash = await withRelayLock(async () => {
+        // Fetch the nonce from the fast index instead of the stalled node
+        // endpoint, and reuse it only for this one submission.
+        const nonce = await pendingNonce(relayer.account.address);
+        return relayer.wallet.writeContract({
+          address: message.fund,
+          abi: fundAbi,
+          functionName: "grantBySig",
+          args: [
+            message.nonprofit,
+            message.amount,
+            message.grantId,
+            message.memoHash,
+            message.deadline,
+            v,
+            r,
+            s,
+          ],
+          ...(nonce !== null ? { nonce } : {}),
+          type: "legacy",
+          gasPrice: BigInt(env.QDAY_GAS_PRICE_WEI),
+          // Skip the relayer's estimate-gas round trip to the testnet RPC.
+          gas: 500_000n,
+        });
       });
     } catch (error) {
       const messageText = error instanceof Error ? error.message : String(error);

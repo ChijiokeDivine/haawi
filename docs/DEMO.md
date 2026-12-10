@@ -12,6 +12,13 @@ A 3–5 minute recording for the QDay Aevum Builder Challenge submission.
   grant visibly leaves the advisor.
 - Contracts are deployed (`pnpm deploy:aevum`), `.env` is synced, and the API is
   running (`pnpm build && pnpm start` or `pnpm dev`).
+- Wallet speed: the app registers its own RPC proxy at `/api/rpc`, because the
+  public Aevum RPC occasionally stalls on the nonce lookup every wallet makes
+  before signing. On the first connect, MetaMask may ask to update
+  **QDay Aevum Testnet** — approve it once. After that the prompt never
+  returns and confirmations appear immediately. Check it under
+  Settings → Networks: the RPC should read `http://localhost:3000/api/rpc`
+  (or your deployed URL + `/api/rpc`).
 - Terminal font is large enough to read; hide private keys.
 
 Optional: open the API config endpoint and the OpenAPI document in a browser
