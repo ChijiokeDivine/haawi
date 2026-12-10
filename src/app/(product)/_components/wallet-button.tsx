@@ -153,7 +153,7 @@ export function WalletButton({ className }: { className?: string }) {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 top-[calc(100%+8px)] z-[70] w-[318px] overflow-hidden rounded-2xl border border-line bg-white shadow-[0_24px_60px_-20px_rgba(11,30,63,0.4)] animate-scale-in"
+          className="absolute right-0 top-[calc(100%+8px)] z-[70] w-[318px] overflow-hidden rounded-lg border border-line bg-white shadow-[0_24px_60px_-20px_rgba(11,30,63,0.4)] animate-scale-in"
         >
           <div className="border-b border-line px-4 py-3.5">
             <div className="flex items-center justify-between">

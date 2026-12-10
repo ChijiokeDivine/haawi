@@ -166,17 +166,8 @@ export default function Home() {
             <section id="nonprofits" className="w-full bg-white py-28 px-6 md:py-[180px] ">
         <div className="mx-auto max-w-7xl text-center">
           <h2 className="text-3xl md:text-6xl font-normal text-neutral-900 tracking-tight text-center ">
-            <span className="max-[362px]:hidden">No middlemen.</span> Every way you{" "}
-            <span className="inline-flex items-center gap-2 whitespace-nowrap align-middle">
-              give money
-              <Image
-                src="/send.png"
-                alt="A grant leaving your giving fund"
-                width={100}
-                height={100}
-                className="inline-block h-8 md:h-16 w-auto align-middle"
-              />
-            </span>
+            <span className="max-[362px]:hidden">No middlemen.</span> Every way you{" "} give money
+            
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-sm md:text-lg text-neutral-500 leading-relaxed">
             One fund you control, an open, nonprofit registry, and a public record of every grant you make.
@@ -194,7 +185,7 @@ export default function Home() {
                   <Image
                   fill
                     sizes="(min-width: 768px) 50vw, 100vw"
-                    src="/pay1.png"
+                    src="/coinimg.webp"
                     alt="A grant leaving your giving fund"
                     className="h-3/4 w-3/4 object-contain"
                   />
@@ -263,7 +254,7 @@ export default function Home() {
           {/* Right: Image */}
           <div className="mt-12 md:mt-0 md:w-1/2  flex items-center justify-center">
             <Image
-              src="/money.png"
+              src="/lock.webp"
               alt="Your fund, held in your own wallet"
               width={600}
               height={600}
@@ -295,7 +286,7 @@ export default function Home() {
               <Image
               fill
                 sizes="(min-width: 640px) 50vw, 100vw"
-                src="/image24.webp"
+                src="/image7.webp"
                 alt="Give without any middleman."
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
@@ -329,7 +320,7 @@ export default function Home() {
               <Image
               fill
                 sizes="(min-width: 640px) 50vw, 100vw"
-                src="/ejh.webp"
+                src="/black-laptop.webp"
                 alt="Grant out, without the wait"
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />

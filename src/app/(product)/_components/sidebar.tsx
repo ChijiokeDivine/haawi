@@ -39,7 +39,8 @@ const LEDGER_NAV = [
   { label: "Activity", href: "/activity", icon: Activity },
   { label: "Developers", href: "/developers", icon: Code2 },
 ];
-
+const ACTIVE_GRAIN =
+  "bg-[image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27160%27%20height=%27160%27%3E%3Cfilter%20id=%27n%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%270.45%27%20numOctaves=%272%27%20stitchTiles=%27stitch%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%200.23%200%200%200%200%200.4%200%200%200%200%200.9%200.6%200%200%200%20-0.2%27/%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url%28%23n%29%27/%3E%3C/svg%3E)] bg-[length:160px_160px]";
 const RESOURCE_LINKS = [
   { label: "API reference", href: "/api/openapi", icon: BookOpen, external: true },
   { label: "Faucet", href: FAUCET_URL, icon: Droplets, external: true },
@@ -180,7 +181,8 @@ function NavItem({
         "group relative flex items-center gap-2.5 rounded-sm px-2.5 py-2 text-[12.5px] font-medium transition-colors",
         active
           ? "bg-[#eef2ff] font-semibold text-[#1f4ed1]"
-          : "text-[#5c6b85] hover:bg-surface-3 hover:text-ink"
+          : "text-[#5c6b85] hover:bg-surface-3 hover:text-ink",
+        active && ACTIVE_GRAIN
       )}
     >
       {active && (
