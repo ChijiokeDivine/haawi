@@ -8,7 +8,7 @@ Built for the **QDay Aevum Builder Challenge #1** on chain `44005` using tUSD8.
 
 | Resource | Link |
 | --- | --- |
-| Live app | <https://haawi.xyz> |
+| Live app | <https://haawi-ten.vercel.app/> |
 | Source code | <https://github.com/ChijiokeDivine/haawi> |
 | Demo recording script | [`docs/DEMO.md`](./docs/DEMO.md) |
 | Submission checklist | [`docs/SUBMISSION.md`](./docs/SUBMISSION.md) |
@@ -490,7 +490,7 @@ If no relayer is configured, the route returns `503 relayer_unavailable`. The fr
 ### Example: check configuration
 
 ```bash
-curl -s https://haawi.xyz/api/config
+curl -s https://haawi-ten.vercel.app/api/config
 ```
 
 The response never includes private keys. It exposes only public chain, token, and contract configuration plus whether a relayer is configured.
@@ -611,7 +611,7 @@ Haawi is submitted to **Aevum Builder Challenge #1** as a stablecoin payment app
 
 - **Open source codebase:** <https://github.com/ChijiokeDivine/haawi>
 - **Aevum blockchain integration:** `NonprofitRegistry`, `GivingFundFactory`, and `GivingFund` deployed on chain `44005`, using tUSD8 and EIP-712 grant authorization. Addresses and deployment blocks are listed above.
-- **Live deployment:** <https://haawi.xyz>. The contracts are live on Aevum testnet and the app runs as one Vercel project.
+- **Live deployment:** <https://haawi-ten.vercel.app/>. The contracts are live on Aevum testnet and the app runs as one Vercel project.
 - **Video pitch and demo:** recording script in [`docs/DEMO.md`](./docs/DEMO.md). The top 5 projects are invited to a 3 to 5 minute live presentation.
 - **Project documentation:** this README covers the problem, architecture, workflows, technology, API examples, environment variables, testnet addresses, known constraints, and reproduction steps.
 - **No malicious code:** Haawi does not attack the platform or other participants, does not contain hidden fund transfers, and only uses test tokens on testnet.
