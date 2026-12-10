@@ -10,7 +10,7 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="relative z-20 w-full">
+    <header className="font-heading relative z-20 w-full">
       <div className="mx-auto flex max-w-[1920px] items-center justify-between px-4 py-6 sm:px-6 md:px-8">
         <Link href="/" className="flex items-center gap-2.5">
           <Image

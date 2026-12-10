@@ -116,7 +116,7 @@ export default function Home() {
       <div className="relative overflow-hidden">
         {/* Shared background image */}
         <Image
-          src="/hero-bgg.webp"
+          src="/hero-bg.webp"
           alt=""
           fill
           priority
@@ -132,13 +132,11 @@ export default function Home() {
         <section className="relative"  >
 
           <div className="mx-auto flex min-h-[80vh] max-w-[1600px] flex-col items-center justify-center px-4 py-16 text-center sm:px-6 md:min-h-[90vh] md:py-20">
-            <h1 className="text-[40px] anim-h1 font-normal leading-[1.05] text-[#FFFFFF] sm:text-[60px] md:text-[65px] lg:text-[65px] xl:text-[70px] ">
+            <h1 className="text-[40px] anim-h1 font-normal leading-[0.95] text-[#FFFFFF] sm:text-[68px] md:text-[88px] lg:text-[94px] xl:text-[100px]">
               Give to causes
               <span className="inline max-[349px]:inline">&nbsp;</span>
               <br className="block max-[349px]:hidden" />
               you trust
-
-             
             </h1>
             
 
@@ -148,7 +146,7 @@ export default function Home() {
             <Link
               href="/dashboard"
               aria-label="Open the Haawi dashboard"
-              className="mt-10 w-full max-w-[900px] anim-cta"
+              className="mt-10 w-full max-w-[950px] anim-cta"
             >
               <Image
                 src="/dashboard-img.png"
@@ -231,7 +229,7 @@ export default function Home() {
           <div className="flex flex-col justify-between md:w-1/2">
             {/* Heading */}
             <div>
-              <h1 className="text-white pt-12 sm:pt-16 md:pt-20 font-normal text-3xl sm:text-5xl md:text-6xl lg:text-6xl tracking-tight leading-tight">
+              <h1 className="text-white pt-12 sm:pt-16 md:pt-20 font-normal text-3xl sm:text-5xl md:text-7xl lg:text-7xl tracking-tight leading-tight">
                 Platforms hold keys.
               </h1>
               <div className="flex items-center gap-2 sm:gap-3 mt-1 sm:mt-2">

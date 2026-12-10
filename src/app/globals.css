@@ -9,6 +9,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-Manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-Englebert), var(--font-Manrope), ui-sans-serif, system-ui, sans-serif;
 
   /* Haawi brand tokens */
   --color-ink: #0b1e3f;
@@ -35,6 +36,22 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Headings and header text use Englebert; everything else stays on Manrope.
+   Englebert only ships a 400 weight, so normalize heading weights to 400 and
+   disable synthetic bold instead of letting the browser fake it. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-heading,
+.font-heading * {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-synthesis-weight: none;
+}
+
 .anim-h1,
 .anim-p {
   opacity: 0;
@@ -43,8 +60,10 @@ body {
   animation: revealUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
 }
 @keyframes revealUp {
+  /* Negative insets on the end state keep descenders (e.g. "you trust")
+     from being clipped by the clip-path reveal. */
   from { opacity: 0; transform: translateY(24px); clip-path: inset(100% 0 0 0); }
-  to   { opacity: 1; transform: translateY(0);    clip-path: inset(0% 0 0 0); }
+  to   { opacity: 1; transform: translateY(0);    clip-path: inset(-0.35em -0.35em -0.35em -0.35em); }
 }
 
 .ready .anim-p {
@@ -243,7 +262,6 @@ body {
 }
 .prose-legal h2 {
   font-size: 1.25rem;
-  font-weight: 600;
   color: #082552;
   margin-bottom: 0.75rem;
   letter-spacing: -0.01em;

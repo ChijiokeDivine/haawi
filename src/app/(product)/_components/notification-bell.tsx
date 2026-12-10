@@ -48,7 +48,7 @@ export function NotificationBell() {
       </button>
 
       {open && (
-        <div className="fixed inset-x-3 top-16 z-[70] overflow-hidden rounded-2xl border border-line bg-white shadow-[0_24px_60px_-20px_rgba(11,30,63,0.4)] animate-scale-in sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+8px)] sm:w-[340px]">
+        <div className="fixed inset-x-3 top-16 z-[70] overflow-hidden rounded-lg border border-line bg-white shadow-[0_24px_60px_-20px_rgba(11,30,63,0.4)] animate-scale-in sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+8px)] sm:w-[340px]">
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
             <div>
               <p className="text-[12.5px] font-semibold text-ink">Notifications</p>

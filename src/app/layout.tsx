@@ -15,6 +15,17 @@ const manrope = localFont({
   display: "swap",
 });
 
+// Englebert (Google Fonts, latin subset) is self-hosted for the same reason: no
+// build-time dependency on fonts.googleapis.com. Used for headings and the
+// site header, while Manrope remains the default body font. Englebert ships a
+// single 400 weight, so bolder headings are synthesized by the browser.
+const englebert = localFont({
+  src: "./fonts/Englebert-Regular.woff2",
+  variable: "--font-Englebert",
+  weight: "400",
+  display: "swap",
+});
+
 const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://haawi.xyz";
 
 export const metadata: Metadata = {
@@ -110,7 +121,7 @@ export default async function RootLayout({
   
 
   return (
-    <html lang="en" className={`${manrope.variable} h-full antialiased`}>
+    <html lang="en" className={`${manrope.variable} ${englebert.variable} h-full antialiased`}>
       <body className={`${manrope.className} min-h-full flex flex-col`}>
         {children}
       </body>
