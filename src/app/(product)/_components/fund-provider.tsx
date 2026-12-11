@@ -85,8 +85,13 @@ export function FundProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo<FundContextValue>(() => {
     const base = funds.find((item) => item.address === selectedAddress) ?? null;
     const detail = isDemo ? base : fundQuery.data ?? base;
+    const mergedFunds = detail
+      ? funds.map((item) =>
+          item.address === detail.address ? { ...item, ...detail } : item
+        )
+      : funds;
     return {
-      funds,
+      funds: mergedFunds,
       fund: detail,
       selectedAddress,
       selectFund: (next: string) => setStoredAddress(next),

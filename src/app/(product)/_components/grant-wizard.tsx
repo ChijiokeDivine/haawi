@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { ApiError, api } from "../_lib/api";
 import type {
+  FundDto,
   GrantDto,
   GrantIntentResponse,
   ListResponse,
@@ -82,7 +83,7 @@ export function GrantWizard({
   initialAmount?: string;
   onCreated: (grant: GrantDto) => void;
 }) {
-  const { funds, selectedAddress } = useFund();
+  const { funds, selectedAddress, fund: selectedFund } = useFund();
   const { config } = useApp();
   const relayEnabled = config?.relayer ?? false;
   const {
@@ -117,9 +118,46 @@ export function GrantWizard({
 
   const nonprofits = useMemo(() => nonprofitsQuery.data?.data ?? [], [nonprofitsQuery.data]);
 
-  const fund = funds.find((item) => item.address === fundAddress) ?? null;
-  const balance = Number(fund?.balance ?? 0);
+  // The list endpoint is a cheap database read and has no onchain balances.
+  // Load the selected fund detail so the grant form shows the real available
+  // balance instead of a dash.
+  const fundDetailQuery = useApi<FundDto>(
+    open && fundAddress ? `/api/funds/${fundAddress}` : null,
+    { pollMs: 30_000 }
+  );
+
+  const fundDetail =
+    fundDetailQuery.data?.address === fundAddress
+      ? fundDetailQuery.data
+      : selectedFund?.address === fundAddress
+        ? selectedFund
+        : null;
+  const fund = fundDetail ?? funds.find((item) => item.address === fundAddress) ?? null;
+  const balance =
+    fund?.balance !== null && fund?.balance !== undefined && fund.balance !== ""
+      ? Number(fund.balance)
+      : null;
   const numericAmount = Number(amount);
+
+  const balanceFor = (item: FundDto) => {
+    if (fundDetailQuery.data?.address === item.address) {
+      return fundDetailQuery.data.balance;
+    }
+    if (selectedFund?.address === item.address) return selectedFund.balance;
+    return item.balance;
+  };
+
+  const balanceLabel = (item: FundDto) => {
+    const value = balanceFor(item);
+    if (
+      (value === null || value === undefined || value === "") &&
+      item.address === fundAddress &&
+      fundDetailQuery.loading
+    ) {
+      return "…";
+    }
+    return formatToken(value);
+  };
 
   const amountError = useMemo(() => {
     if (!amount) return null;
@@ -127,7 +165,7 @@ export function GrantWizard({
       return "Use a positive number with at most 6 decimal places.";
     }
     if (numericAmount <= 0) return "Amount must be greater than zero.";
-    if (numericAmount > balance) {
+    if (balance !== null && numericAmount > balance) {
       return `This is more than the ${formatToken(balance)} tUSD8 available in the fund.`;
     }
     return null;
@@ -505,7 +543,7 @@ export function GrantWizard({
                     </span>
                     <span className="text-right">
                       <span className="block tabular text-[13px] font-semibold text-ink">
-                        {formatToken(item.balance)}
+                        {balanceLabel(item)}
                       </span>
                       <span className="block text-[9.5px] font-medium uppercase tracking-[0.08em] text-muted">
                         tUSD8
@@ -622,7 +660,10 @@ export function GrantWizard({
             <div className="flex items-center justify-between">
               <span className="text-[11.5px] text-muted">Available in this fund</span>
               <span className="tabular text-[13px] font-semibold text-ink">
-                {formatToken(fund?.balance)} <span className="text-[10px] font-medium text-muted">tUSD8</span>
+                {fund?.balance == null && fundDetailQuery.loading
+                  ? "…"
+                  : formatToken(fund?.balance)}{" "}
+                <span className="text-[10px] font-medium text-muted">tUSD8</span>
               </span>
             </div>
           </div>
