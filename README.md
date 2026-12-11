@@ -140,6 +140,22 @@ Explorer links:
 
 Deployment metadata is committed in [`contracts/deployments/aevum.json`](./contracts/deployments/aevum.json). Contract source is public in [`contracts/contracts`](./contracts/contracts). Solidity `0.8.24`, optimizer enabled with 200 runs, EVM version `shanghai`.
 
+## Proof of on-chain activity
+
+These links are live Aevum testnet records from the app and contracts in this repository.
+
+| Proof | Details | Explorer |
+| --- | --- | --- |
+| Giving fund | Divine Fund, a `GivingFund` contract created through `GivingFundFactory` | [0xe8fc...6c95](https://explorer-test.qday.info/address/0xe8fc01b10672f2cba57040d0bebd447f14ee6c95) |
+| Nonprofit | Aevum Community Water, registered in the permissionless registry with its own payout address | [0x73d9...5a0e](https://explorer-test.qday.info/address/0x73d9b147f2a956dc24b4f4b6e087da3cd44e5a0e) |
+| Grant | 1 tUSD8 from Divine Fund to Aevum Community Water, memo "This is to help support water", confirmed in block `5383776` | [0x8c15...0027](https://explorer-test.qday.info/tx/0x8c15bf9f01be6a8e18a4c991b004a7ac8b4772e1f2ed7b47d89f360767890027) |
+
+The grant transaction calls `grantBySig`, which means the advisor signed the grant off-chain with EIP-712 and the transaction was submitted by a relayer. The tUSD8 transfer in the same transaction moves 1 tUSD8 from the fund contract to the nonprofit payout address.
+
+- Grant transaction hash: `0x8c15bf9f01be6a8e18a4c991b004a7ac8b4772e1f2ed7b47d89f360767890027`
+- Divine Fund address: `0xe8fc01b10672f2cba57040d0bebd447f14ee6c95`
+- Aevum Community Water payout: `0x73d9b147f2a956dc24b4f4b6e087da3cd44e5a0e`
+
 ## Features
 
 ### For donors
