@@ -117,7 +117,7 @@ export function Header() {
                 API docs
               </a>
               <a
-                href="#how"
+                href="/dashboard"
                 onClick={() => setMobileMenuOpen(false)}
                 className="btn-3d text-center"
                 style={{

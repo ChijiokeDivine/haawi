@@ -47,7 +47,7 @@ export function Footer() {
             Ready to give without a middleman?
           </h2>
           <a
-            href="#how"
+            href="/dashboard"
             className="group hidden w-fit shrink-0 items-center gap-2 rounded-md bg-[#2A5CE6] px-6 py-3.5 text-sm font-semibold text-[#ffffff] transition-colors hover:bg-[#2450d1]/90 sm:text-base md:inline-flex"
           >
             See how it works
