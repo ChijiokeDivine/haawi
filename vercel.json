@@ -2,6 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "buildCommand": "pnpm vercel-build",
+  "build": {
+    "env": {
+      "PRISMA_SCHEMA_DISABLE_ADVISORY_LOCK": "1"
+    }
+  },
   "crons": [
     {
       "path": "/api/cron/index",
